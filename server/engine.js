@@ -97,7 +97,8 @@ class Engine {
   lastPracticeEnd() { return Math.max(1, this.practiceCount() - this.endStep() + 1); }
 
   rotation() {
-    if (this.system !== 'fita' || this.practice || this.round.fita.startEveryEndWithAB) return 0;
+    if (this.system !== 'fita' || this.round.fita.startEveryEndWithAB) return 0;
+    if (this.practice && !this.round.fita.rotatePracticeEnds) return 0; // practice is the base order unless asked to rotate (2.6 "Rotate practice end")
     const e = Math.ceil(this.end / this.passesPerEnd());
     return (e - 1) % this.turnsPerEnd();
   }

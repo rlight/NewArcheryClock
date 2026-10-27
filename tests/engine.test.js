@@ -72,6 +72,24 @@ test('practice ends finish, then rotation alternates AB-CD / CD-AB', () => {
   assert.deepEqual(h.snap().details.slots.map((x) => x.letter), ['A', 'B', 'C', 'D']);
 });
 
+test('rotate practice ends: P2 starts with CD, scoring end 1 back to AB', () => {
+  const h = setup({ fita: { practiceEnds: 2, rotatePracticeEnds: true, red: 0, green: 1, orange: 0 } });
+  const runEnd = () => { h.clearGuard(); h.cmd('next'); h.advance(5_000); };
+  const letters = () => h.snap().details.slots.map((x) => x.letter);
+  assert.equal(h.snap().end.practice, true);
+  assert.deepEqual(letters(), ['A', 'B', 'C', 'D']);
+  runEnd();
+  let s = h.snap();
+  assert.equal(s.end.practice, true); assert.equal(s.end.number, 2);
+  assert.deepEqual(letters(), ['C', 'D', 'A', 'B']); assert.equal(s.details.next, 'CD');
+  runEnd();
+  s = h.snap();
+  assert.equal(s.end.practice, false); assert.equal(s.end.number, 1);
+  assert.deepEqual(letters(), ['A', 'B', 'C', 'D']);
+  runEnd();
+  assert.deepEqual(letters(), ['C', 'D', 'A', 'B']);
+});
+
 test('start every end with AB disables rotation', () => {
   const h = setup({ fita: { practiceEnds: 0, startEveryEndWithAB: true, red: 0, green: 1, orange: 0 } });
   h.cmd('next'); h.advance(5_000); h.clearGuard();

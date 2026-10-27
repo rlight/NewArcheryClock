@@ -15,7 +15,7 @@ const DEFAULT_ROUND = {
   system: 'fita',
   fita: {
     layout: 'AB-CD', red: 10, green: 90, orange: 30, practiceEnds: 2,
-    doubleEnds: false, doubleMode: 'turns', countDoubleAsTwo: true, startEveryEndWithAB: false,
+    doubleEnds: false, doubleMode: 'turns', countDoubleAsTwo: true, startEveryEndWithAB: false, rotatePracticeEnds: false,
     shootoff: { red: 10, green: 30, orange: 10 },
   },
   finals: {
@@ -51,7 +51,7 @@ const clone = (o) => JSON.parse(JSON.stringify(o));
 function fitaPreset(layout, extra = {}) {
   const r = clone(DEFAULT_ROUND);
   r.system = 'fita';
-  Object.assign(r.fita, { layout, red: 10, green: 90, orange: 30, practiceEnds: 2, startEveryEndWithAB: false,
+  Object.assign(r.fita, { layout, red: 10, green: 90, orange: 30, practiceEnds: 2, startEveryEndWithAB: false, rotatePracticeEnds: false,
     shootoff: { red: 10, green: 30, orange: 10 } }, extra);
   return r;
 }
@@ -128,6 +128,7 @@ function validateRound(r, d = DEFAULT_ROUND) {
       doubleMode: oneOf(f.doubleMode, ['turns', 'time'], df.doubleMode),
       countDoubleAsTwo: bool(f.countDoubleAsTwo, df.countDoubleAsTwo),
       startEveryEndWithAB: bool(f.startEveryEndWithAB, df.startEveryEndWithAB),
+      rotatePracticeEnds: bool(f.rotatePracticeEnds, df.rotatePracticeEnds),
       shootoff: {
         red: int(so.red, 0, 150, df.shootoff.red), green: int(so.green, 0, 450, df.shootoff.green),
         orange: int(so.orange, 0, 150, df.shootoff.orange),

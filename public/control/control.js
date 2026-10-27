@@ -384,6 +384,7 @@ function summarize(round, short = false) {
     bits.push(f.practiceEnds ? plural(f.practiceEnds, 'practice end') : 'no practice ends');
     bits.push(timeWords(f.red, f.green, f.orange, f.doubleEnds && f.doubleMode === 'time' ? 2 : 1).join(', '));
     if (f.startEveryEndWithAB) bits.push('same order every end');
+    else if (f.rotatePracticeEnds && f.practiceEnds) bits.push('practice ends rotate too');
     return bits.join(' · ') + '.';
   }
   if (sys === 'finals') {
@@ -527,6 +528,7 @@ function buildRound() {
       numberField({ label: 'Practice ends', path: 'round.fita.practiceEnds', min: 0, max: 10, unit: 'ends', help: 'Shown with a “P”. Scoring ends then start at 1.' })),
     h('div', { class: 'subgrid' },
       toggleField({ label: 'Start every end with AB', sub: 'Keep the same order every end instead of rotating.', path: 'round.fita.startEveryEndWithAB', set: setRound }),
+      toggleField({ label: 'Rotate practice ends', sub: 'Practice ends rotate like scoring ends (P2 starts with CD). Off: practice always starts with AB.', path: 'round.fita.rotatePracticeEnds', set: setRound }),
       toggleField({ label: 'Double ends', sub: 'Double time: all arrows in one go with twice the time. Double turns: each detail shoots twice before fetching arrows.', path: 'round.fita.doubleEnds', set: setRound })),
     dblBlock));
 

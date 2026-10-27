@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.13
+
+- **Rotate practice ends** (Round → Ends, default off). Practice ends used to start with AB every time,
+  as in ArcheryClock 2.4. Turn this on and they rotate like scoring ends: P1 AB-CD, P2 CD-AB, then
+  scoring end 1 starts from AB again. This is the 2.6 "Rotate practice end" option. "Start every end
+  with AB" still wins when both are on.
+
 ## 0.1.12
 
 - **Setup now updates Node.js too.** Re-running `windows\install.bat` or `mac/install.command` on a computer

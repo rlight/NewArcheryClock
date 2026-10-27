@@ -171,7 +171,7 @@ end of end 3, stop 3, emergency 4, finals switch 1, finals end 3, manual per set
   round: {
     system: "fita",
     fita: { layout: "AB-CD", red: 10, green: 90, orange: 30, practiceEnds: 2,
-            doubleEnds: false, doubleMode: "turns", startEveryEndWithAB: false,
+            doubleEnds: false, doubleMode: "turns", startEveryEndWithAB: false, rotatePracticeEnds: false,
             shootoff: { red: 10, green: 30, orange: 10 } },
     finals: { mode: "perArrow", view: "both", showTargets: false, targets: { left: 1, right: 2 },
               perArrow: { turns: 3, red: 10, green: 20, orange: 0 },
