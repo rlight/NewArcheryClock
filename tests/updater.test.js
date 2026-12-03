@@ -1,7 +1,9 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { compareVersions, parseShaFile, sha256 } = require('../server/updater');
+const fs = require('node:fs');
+const path = require('node:path');
+const { compareVersions, parseShaFile, sha256, helperFor } = require('../server/updater');
 
 test('version comparison', () => {
   assert.ok(compareVersions('0.1.1', '0.1.0') > 0);
@@ -18,4 +20,13 @@ test('checksum file parsing and hashing', () => {
   assert.equal(parseShaFile(`${h}  NewArcheryClock-0.1.1.zip\n`), h);
   assert.equal(parseShaFile(h.toUpperCase()), h);
   assert.equal(parseShaFile('nothing here'), null);
+});
+
+test('every supported platform ships its update helper', () => {
+  for (const platform of ['win32', 'darwin', 'linux']) {
+    const helper = helperFor(platform);
+    assert.ok(helper, platform);
+    assert.ok(fs.existsSync(path.join(__dirname, '..', helper)), helper);
+  }
+  assert.equal(helperFor('freebsd'), null);
 });

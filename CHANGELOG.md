@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.14
+
+- **Linux (Ubuntu) support.** New `linux/` folder next to `windows/` and `mac/`:
+  - `linux/install.sh` installs Node.js (from Ubuntu's packages, or the Snap Store when Ubuntu's own is older
+    than 20) or updates it, opens the firewall port when `ufw` is on, and adds an **Archery Clock** launcher.
+  - `linux/start-clock.sh` / `stop-clock.sh` start and stop the server and the full-screen display
+    (Chrome, Chromium, Edge or Brave).
+  - **Dedicated clock:** on a computer with no desktop (Ubuntu Server), `linux/install.sh --kiosk` makes it
+    log in by itself and boot straight into the full-screen clock on every connected screen, with sound.
+    `linux/autostart-off.sh` undoes it.
+  - **Updates** install from the control page on Linux too (`linux/update.sh`), with the same backup and
+    roll-back as Windows and Mac.
+  - **Music buttons** work on Linux through `playerctl`; "Open Amazon Music" opens the web player.
+
 ## 0.1.13
 
 - **Rotate practice ends** (Round → Ends, default off). Practice ends used to start with AB every time,

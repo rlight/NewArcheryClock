@@ -1,6 +1,6 @@
 # New ArcheryClock
 
-A rebuild of [ArcheryClock](https://www.archeryclock.com/) 2.4 for a Windows or Mac computer driving
+A rebuild of [ArcheryClock](https://www.archeryclock.com/) 2.4 for a Windows, Mac or Linux computer driving
 the range display. Same timing rules as the original (target rounds with A–F details and
 AB-CD rotation, double ends, shoot-offs, alternating finals, 25m1P, manual lights, match-start
 countdown), without the Arduino / K8055 / serial / network-broadcast parts, plus:
@@ -15,9 +15,9 @@ countdown), without the Arduino / K8055 / serial / network-broadcast parts, plus
 
 ## Download
 
-**[⬇ Download NewArcheryClock-0.1.13.zip](https://github.com/rlight/NewArcheryClock/raw/main/release/NewArcheryClock-0.1.13.zip)**
-(Windows and Mac). Unzip it and follow `INSTALL.txt`: on Windows run `windows\install.bat`, on a Mac
-right-click `mac/install.command` → Open.
+**[⬇ Download NewArcheryClock-0.1.14.zip](https://github.com/rlight/NewArcheryClock/raw/main/release/NewArcheryClock-0.1.14.zip)**
+(Windows, Mac and Linux). Unzip it and follow `INSTALL.txt`: on Windows run `windows\install.bat`, on a Mac
+right-click `mac/install.command` → Open, on Linux run `bash linux/install.sh`.
 
 ## Screenshots
 
@@ -70,7 +70,7 @@ More screenshots of every state are in [`docs/screenshots/`](docs/screenshots/).
 
 ## Set up the clock computer (once)
 
-Runs on **Windows 10/11** and **macOS**. Copy this folder to the computer, then:
+Runs on **Windows 10/11**, **macOS** and **Linux** (Ubuntu; see [Linux](#linux-ubuntu) below). Copy this folder to the computer, then:
 
 | | Windows | Mac |
 |---|---|---|
@@ -92,6 +92,31 @@ it only runs after someone signs in. For an unattended PC, turn on automatic sig
 **Two monitors** (one at each end of the line): mirror the screens: on Windows *Settings →
 System → Display → Duplicate these displays*; on a Mac *System Settings → Displays → Use as →
 Mirror*. The clock shows on both.
+
+## Linux (Ubuntu)
+
+| | |
+|---|---|
+| Install | `bash linux/install.sh`. Installs Node.js 20 or newer (Ubuntu's package, or the Snap Store's when Ubuntu's is too old) or updates it, installs `curl`, `unzip` and `playerctl`, opens port 8765 when the `ufw` firewall is on, and adds an **Archery Clock** launcher to the applications menu and desktop. |
+| Start | **Archery Clock** launcher or `linux/start-clock.sh` (`--no-display` starts only the server) |
+| Leave full screen | Alt+F4 |
+| Stop everything | `linux/stop-clock.sh` |
+| Start with the computer | answer **y** in `install.sh` (or `linux/install.sh --autostart`); off: `linux/autostart-off.sh` |
+
+The display opens in kiosk mode in Chrome, Chromium, Edge or Brave (Firefox works but needs one click
+on the page before it plays sound). Each launch adds a line to `data/start.log`.
+
+**Dedicated clock (Ubuntu Server, no desktop).** `bash linux/install.sh --kiosk` turns a bare Ubuntu
+Server computer into a clock appliance: it installs a minimal display (Xorg), sound (PipeWire) and
+Chromium, logs the current user in on the first console with no prompt, and starts straight into the
+full-screen clock. Every connected screen shows the same picture. If the browser or the server stops
+it is started again. Restart the computer to begin; `linux/autostart-off.sh` undoes it. While it is on,
+restart the display with `pkill -x Xorg`.
+
+- No sound? `wpctl status` lists the outputs (HDMI, headphone socket); `wpctl set-default <number>`
+  picks one and `wpctl set-volume @DEFAULT_AUDIO_SINK@ 100%` turns it up.
+- The music buttons need a music player running in the same session, so they suit a desktop install,
+  not a dedicated clock.
 
 ## Updating
 
@@ -175,7 +200,8 @@ bottom of the *Run* page: **Open Amazon Music**, **⏮ / ⏯ / ⏭**. The clock 
 keys to whatever music app is playing on it (the Amazon Music app, Spotify, …), so music is chosen
 in that app and controlled from your phone. Amazon has no public way for other programs to play its
 music directly, so the clock can't see what's playing or pause it by itself — pause it before the
-anthem or a whistle. On a Mac, the first press asks to allow Accessibility access for the clock.
+anthem or a whistle. On a Mac, the first press asks to allow Accessibility access for the clock. On Linux the
+buttons use `playerctl`, and **Open Amazon Music** opens the web player (there is no Linux app).
 Streaming services are licensed for personal use; playing music to club members may still need a
 public-performance licence — that's the club's call.
 

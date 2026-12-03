@@ -33,10 +33,10 @@ VER=$(node -p "require('./package.json').version")
 NAME="NewArcheryClock-$VER"
 STAGE=$(mktemp -d)/NewArcheryClock
 mkdir -p "$STAGE" release
-cp -R server public windows mac package.json README.md LICENSE INSTALL.txt CHANGELOG.md "$STAGE"/
+cp -R server public windows mac linux package.json README.md LICENSE INSTALL.txt CHANGELOG.md "$STAGE"/
 find "$STAGE" -name '.DS_Store' -delete
 for s in "${SKIP[@]+"${SKIP[@]}"}"; do rm -rf "$STAGE/$s"; echo "skipped $s"; done
-chmod +x "$STAGE"/mac/*.command
+chmod +x "$STAGE"/mac/*.command "$STAGE"/linux/*.sh "$STAGE"/linux/kiosk-session
 rm -f "release/$NAME.zip" "release/$NAME.zip.sha256"
 ( cd "$(dirname "$STAGE")" && zip -qr -X "$OLDPWD/release/$NAME.zip" NewArcheryClock )
 rm -rf "$(dirname "$STAGE")"

@@ -18,6 +18,14 @@ MAC
   3. Double-click  mac/start-clock.command  (right-click > Open the first time).
      The clock opens full screen (Cmd+Q to leave).
 
+LINUX (UBUNTU)
+  1. Unzip this folder somewhere permanent, e.g. your home folder.
+  2. In a terminal run  bash linux/install.sh  (it asks for your password to install Node.js).
+     On a computer with no desktop (Ubuntu Server) it offers to make it a dedicated clock that
+     starts straight into the full-screen display; or run  bash linux/install.sh --kiosk
+  3. Start it with the "Archery Clock" launcher or  linux/start-clock.sh  (Alt+F4 to leave).
+     A dedicated clock just needs a restart: sudo reboot
+
 CONTROL IT FROM A PHONE OR TABLET
   Open the address shown on the control page (Start-up & connection), e.g. http://clock-pc:8765/
   Default password for other devices: archery  — change it on that page.

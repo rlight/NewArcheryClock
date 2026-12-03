@@ -35,6 +35,20 @@ post(true); post(false);`;
   return run('osascript', ['-l', 'JavaScript', '-e', jxa]);
 }
 
+// Linux: playerctl talks to whatever player is running (Chromium playing Amazon Music, Spotify, …)
+// over MPRIS. linux/install.sh installs it.
+const LINUX_CMD = { playPause: 'play-pause', next: 'next', previous: 'previous' };
+function linuxKey(key) {
+  return new Promise((resolve, reject) => {
+    execFile('playerctl', [LINUX_CMD[key]], { timeout: 8000 }, (err, _out, stderr) => {
+      if (!err) return resolve();
+      if (err.code === 'ENOENT') return reject(new Error('Music control needs playerctl on the clock computer: sudo apt install playerctl'));
+      if (/no players? found|could not connect/i.test(String(stderr))) return reject(new Error('No music app is running on the clock computer'));
+      reject(new Error(String(stderr || err.message || '').trim().split('\n').pop() || 'media key failed'));
+    });
+  });
+}
+
 function run(cmd, args) {
   return new Promise((resolve, reject) => {
     execFile(cmd, args, { timeout: 8000, windowsHide: true }, (err, _out, stderr) => {
@@ -48,7 +62,8 @@ function sendKey(key) {
   if (!KEYS[key]) return Promise.reject(new Error('unknown media key'));
   if (process.platform === 'win32') return windowsKey(key);
   if (process.platform === 'darwin') return macKey(key);
-  return Promise.reject(new Error('Music control works on Windows and Mac only'));
+  if (process.platform === 'linux') return linuxKey(key);
+  return Promise.reject(new Error('Music control works on Windows, Mac and Linux only'));
 }
 
 // Open the Amazon Music desktop app (or, if it isn't installed, the web player in the default browser).
@@ -62,7 +77,9 @@ function openApp() {
     const app = ['/Applications/Amazon Music.app', path.join(os.homedir(), 'Applications/Amazon Music.app')].find((p) => fs.existsSync(p));
     return detach('open', app ? ['-a', app] : ['https://music.amazon.com/']);
   }
-  return Promise.reject(new Error('Music control works on Windows and Mac only'));
+  // Linux has no Amazon Music app: open the web player in the default browser.
+  if (process.platform === 'linux') return detach('xdg-open', ['https://music.amazon.com/']);
+  return Promise.reject(new Error('Music control works on Windows, Mac and Linux only'));
 }
 
 function detach(cmd, args) {

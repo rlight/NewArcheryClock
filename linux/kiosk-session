@@ -1,0 +1,26 @@
+#!/bin/bash
+# Dedicated clock computer: the whole X session. Started by startx from ~/.bash_profile when the
+# clock user is logged in automatically on the first console (set up by linux/install.sh --kiosk).
+# Shows the clock full screen on every connected monitor (mirrored) and keeps it running.
+HERE="$(dirname "$(readlink -f "$0")")"
+
+xset s off; xset s noblank; xset -dpms          # never blank the screens
+xsetroot -solid black
+
+# Mirror: every monitor shows the same picture, at the first monitor's resolution when it can.
+first=""; mode=""
+for o in $(xrandr | awk '/ connected/{print $1}'); do
+  if [ -z "$first" ]; then
+    xrandr --output "$o" --auto --primary --pos 0x0; first=$o
+    mode=$(xrandr | awk -v o="$o" '$1==o {for(i=1;i<=NF;i++) if ($i ~ /^[0-9]+x[0-9]+\+/) {sub(/\+.*/,"",$i); print $i; exit}}')
+  else
+    xrandr --output "$o" --mode "$mode" --same-as "$first" 2>/dev/null || xrandr --output "$o" --auto --same-as "$first"
+  fi
+done
+[ -n "$mode" ] || mode=$(xrandr | awk '/\*/{print $1; exit}')
+[ -n "$mode" ] && export CLOCK_WINDOW="${mode%x*},${mode#*x}"
+
+while :; do
+  "$HERE/start-clock.sh" --foreground     # also starts the server again if it has stopped
+  sleep 2
+done

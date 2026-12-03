@@ -4,8 +4,8 @@
 // check():   asks GitHub for the latest release, compares its version with ours, and remembers the
 //            .zip and .zip.sha256 assets.
 // install(): downloads the zip, verifies its SHA-256, copies the platform helper into data/update/
-//            and starts it detached, then exits this server. The helper (windows/update.ps1 or
-//            mac/update.command) waits for us to exit, backs the current app up to backup/<version>,
+//            and starts it detached, then exits this server. The helper (windows/update.ps1,
+//            mac/update.command or linux/update.sh) waits for us to exit, backs the current app up to backup/<version>,
 //            unpacks the new one (never touching data/), starts it and checks it answers with the new
 //            version — otherwise it puts the backup back and starts the old version again.
 
@@ -33,6 +33,10 @@ function parseShaFile(text) {
   const m = String(text || '').match(/\b[0-9a-f]{64}\b/i);
   return m ? m[0].toLowerCase() : null;
 }
+
+/** The update helper shipped for a platform (relative to the app folder), or null when there is none. */
+const HELPERS = { win32: 'windows/update.ps1', darwin: 'mac/update.command', linux: 'linux/update.sh' };
+function helperFor(platform) { return HELPERS[platform] || null; }
 
 function create({ version, dataDir, getSettings, canInstall, onChange = () => {} }) {
   const updDir = path.join(dataDir, 'update');
@@ -96,7 +100,7 @@ function create({ version, dataDir, getSettings, canInstall, onChange = () => {}
     const busy = canInstall();
     if (busy) return busy;
     if (!state.available || !assets) return 'No update is available.';
-    if (!['win32', 'darwin'].includes(process.platform)) return 'Automatic install works on Windows and Mac only.';
+    if (!helperFor(process.platform)) return 'Automatic install works on Windows, Mac and Linux only.';
     const target = state.latest;
     set({ status: 'downloading', error: null });
     log(`downloading ${target}`);
@@ -112,7 +116,7 @@ function create({ version, dataDir, getSettings, canInstall, onChange = () => {}
       fs.writeFileSync(zipPath, zip);
       // run the helper from data/update so the copy in the app folder can be replaced while it runs
       const win = process.platform === 'win32';
-      const helperSrc = path.join(APP_DIR, win ? 'windows/update.ps1' : 'mac/update.command');
+      const helperSrc = path.join(APP_DIR, helperFor(process.platform));
       const helper = path.join(updDir, path.basename(helperSrc));
       fs.copyFileSync(helperSrc, helper);
       const args = [APP_DIR, zipPath, String(process.pid), String(port), version, target, dataDir];
@@ -155,4 +159,4 @@ function create({ version, dataDir, getSettings, canInstall, onChange = () => {}
   return { check, install, state: () => ({ ...state }), log };
 }
 
-module.exports = { create, compareVersions, parseShaFile, sha256 };
+module.exports = { create, compareVersions, parseShaFile, sha256, helperFor };

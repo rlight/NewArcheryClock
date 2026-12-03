@@ -1,6 +1,6 @@
 # New ArcheryClock — architecture and contracts
 
-Rebuild of ArcheryClock 2.4 (see `original-spec.md`) for one Windows or Mac computer driving the range
+Rebuild of ArcheryClock 2.4 (see `original-spec.md`) for one Windows, Mac or Linux computer driving the range
 display(s). Same timing behaviour; no hardware, serial, LAN-broadcast or follow mode.
 
 ## Pieces
@@ -18,6 +18,8 @@ public/
 data/                  settings.json, scenarios/F1.json … (created at runtime, git-ignored)
 windows/               start/stop scripts, Edge kiosk launcher, firewall + autostart setup
 mac/                   start/stop/install .command scripts (Chrome/Edge kiosk, caffeinate, LaunchAgent)
+linux/                 start/stop/install .sh scripts (Chromium kiosk, inhibit, autostart), kiosk-session
+                       (X session of a dedicated clock on Ubuntu Server: tty1 autologin -> startx)
 tests/                 node:test unit tests for the engine
 ```
 
@@ -45,7 +47,7 @@ Control: `http://<pc>:8765/` (redirects to `/control/`).
 | GET | `/api/anthems` | `[{id, title, performer, file, durationSec, source, licence}]` from `public/anthem/anthems.json` |
 | GET | `/api/update` | `{current, latest, available, notes, checkedAt, status, error, devCopy}` (also in `/api/info`) |
 | POST | `/api/update/check` | check GitHub Releases now |
-| POST | `/api/update/install` | download, verify SHA-256, hand off to `windows/update.ps1` / `mac/update.command`; 409 while an end or the anthem runs |
+| POST | `/api/update/install` | download, verify SHA-256, hand off to `windows/update.ps1` / `mac/update.command` / `linux/update.sh`; 409 while an end or the anthem runs |
 | GET | `/api/sounds` | `{ custom: ["file:club-horn.wav", …] }` from `public/sounds/custom/` |
 | GET | `/api/info` | `{ version, urls: ["http://192.168.1.50:8765/", …] }` |
 
