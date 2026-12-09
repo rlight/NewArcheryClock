@@ -492,24 +492,28 @@ function buildStd(o) {
   const width = x - GAP;
   // bottom row
   const by = MAIN_TOP + MAIN_SPAN + 2.6;
-  const sp = 0.3;
+  // between ends (time of day up) the end number is the big one: it tells everyone which end is next
+  const bigEnd = !!o.clock && !o.finalsView && o.end;
+  const sp = bigEnd ? 0.72 : 0.3;
+  const ls = bigEnd ? 2.0 : 1.0;           // END label size
+  const lx = o.finalsView ? 4.6 : 3.3 * ls;
   if (o.end) {
-    w.endLabel = silk(L, 0, by + 2.1 * 1, o.finalsView ? 'ARROW' : 'END', 1.0, 'start');
-    const lx = o.finalsView ? 4.6 : 3.3;
+    w.endLabel = silk(L, 0, by - 0.2 + 7 * sp + 0.2 * ls, o.finalsView ? 'ARROW' : 'END', ls, 'start');
     w.end = smallNumber(L, lx, by - 0.2, sp);
-    w.practice = matrix(L, lx + w.end.width + 1.0, by + 0.25, 0.55);
+    w.practice = matrix(L, lx + w.end.width + 1.0 * sp / 0.3, by - 0.2 + 1.5 * sp, 1.83 * sp);
   }
   // status indicators, centred under the time area
   // centred in the free space right of the end block
-  const leftEdge = o.end ? (o.finalsView ? 4.6 : 3.3) + 9.5 * sp + 7 * sp + 1.0 + 2.2 + 1.5 : 0;
+  const leftEdge = o.end ? lx + 9.5 * sp + 7 * sp + (1.0 + 2.2) * sp / 0.3 + 1.5 : 0;
   const rightEdge = width;
   const ix = Math.max(leftEdge, (leftEdge + rightEdge) / 2 - 9.6);
+  const iy = by - 0.2 + 7 * sp - 0.2;
   w.ind = {
-    start: indicator(L, ix, by + 1.7, 'START'),
-    pause: indicator(L, ix + 6.8, by + 1.7, 'PAUSE'),
-    hold: indicator(L, ix + 13.6, by + 1.7, 'HOLD'),
+    start: indicator(L, ix, iy, 'START'),
+    pause: indicator(L, ix + 6.8, iy, 'PAUSE'),
+    hold: indicator(L, ix + 13.6, iy, 'HOLD'),
   };
-  w.frame = frame(-1, 0, width + 1, by + 3.6, true);
+  w.frame = frame(-1, 0, width + 1, by + 14 * sp - 0.6, true);
   w.render = (s) => renderStd(w, o, s);
   return w;
 }

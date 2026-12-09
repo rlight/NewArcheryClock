@@ -307,8 +307,9 @@ function layout(mode, lightShown, side) {
     els.lightL.col.style.left = U(0.5); els.lightR.col.style.left = U(126.5);
     for (const l of [els.lightL, els.lightR]) { l.col.style.top = U(0.8); l.col.style.setProperty('--w', U(22.4)); }
   } else if (mode === 'idle') {
-    m.left = side === 'left' ? U(34) : '0px';
-    els.col.style.left = side === 'left' ? U(0) : U(102);
+    // a wide End/Next column so the end number can be really big; the clock panel gets the rest
+    m.left = side === 'left' ? U(44) : '0px';
+    els.col.style.left = side === 'left' ? U(0) : U(90);
   } else {
     m.left = lightShown && side === 'left' ? U(25) : '0px';
     L.left = side === 'left' ? U(1) : U(102);
@@ -570,10 +571,10 @@ function renderIdle(s, d) {
   }
   const bannerFs = banner ? 6.5 : 0;
   const timeMax = withDate ? 26 : 38;
-  fitText(els.iTime, timeMax, 92, tkey);
+  fitText(els.iTime, timeMax, 80, tkey);
   const timeFs = els.iTime._fs || timeMax;
   const lineFs = withDate ? Math.min(12.5, (70 - timeFs * 1.05 - bannerFs * 1.3 - 3) / 3 / 1.12) : 0;
-  const line = (el, txt, fs) => { show(el, !!txt); if (txt) { setText(el, txt); fitText(el, fs, 90, txt); } };
+  const line = (el, txt, fs) => { show(el, !!txt); if (txt) { setText(el, txt); fitText(el, fs, 78, txt); } };
   line(els.iDay, withDate ? DAYS_LONG[now.getDay()] : '', lineFs);
   line(els.iDate, withDate ? `${now.getDate()} ${MONTHS_LONG[now.getMonth()]}` : '', lineFs);
   line(els.iYear, withDate ? String(now.getFullYear()) : '', lineFs * 0.8);
@@ -584,12 +585,13 @@ function renderIdle(s, d) {
   const endTxt = (e.practice ? 'P' : '') + (e.number ?? '');
   setText(els.bEndLabel, e.label || 'End');
   setText(els.bEndNum, endTxt);
-  setFs(els.bEndNum, Math.min(19, 26 / (Math.max(2, endTxt.length) * 0.62)));
+  // the end number is the big one: it tells everyone which end is up next
+  setFs(els.bEndNum, Math.min(27, 37 / (Math.max(2, endTxt.length) * 0.62)));
   const next = s.details && s.details.next;
   show(els.bNext, !!next);
   if (next) {
     setText(els.bNextVal, next);
-    setFs(els.bNextVal, Math.min(19, 26 / (Math.max(2, next.length) * 0.66)));
+    setFs(els.bNextVal, Math.min(13, 30 / (Math.max(2, next.length) * 0.66)));
   }
   toggle(els.col, 'single', !next);
 }

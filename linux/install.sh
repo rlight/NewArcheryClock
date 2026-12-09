@@ -95,7 +95,8 @@ chromium_browser() {
 setup_kiosk() {
   if [ "$(id -u)" = 0 ]; then echo "Run this as the user the clock should run as, not as root."; exit 1; fi
   echo "Setting this computer up as a dedicated clock..."
-  apt_install xserver-xorg xinit x11-xserver-utils alsa-utils || { echo "Could not install the display packages."; exit 1; }
+  # fonts-liberation: the themes ask for Arial; without a matching font the digits come out too wide
+  apt_install xserver-xorg xinit x11-xserver-utils alsa-utils fonts-liberation || { echo "Could not install the display packages."; exit 1; }
   # sound: PipeWire on current Ubuntu, PulseAudio on older releases
   apt_install pipewire-audio 2>/dev/null || apt_install pulseaudio || echo "Could not install a sound server; the clock will be silent until one is installed."
   if ! chromium_browser; then $SUDO snap install chromium || apt_install chromium || { echo "Could not install Chromium."; exit 1; }; fi
@@ -119,10 +120,11 @@ setup_kiosk() {
     echo "  exec startx \"$ROOT/linux/kiosk-session\" -- -nocursor -nolisten tcp"
     return
   fi
+  local fresh=""; [ -s "$bp" ] || fresh=yes
   {
     echo "# >>> Archery Clock (linux/install.sh --kiosk) >>>"
     # a ~/.bash_profile makes bash skip ~/.profile, so a new one has to read it
-    [ -s "$bp" ] || echo '[ -f ~/.profile ] && . ~/.profile'
+    [ -z "$fresh" ] || echo '[ -f ~/.profile ] && . ~/.profile'
     echo 'if [ -z "${DISPLAY:-}" ] && [ "$(tty)" = /dev/tty1 ]; then'
     echo "  exec startx \"$ROOT/linux/kiosk-session\" -- -nocursor -nolisten tcp > /tmp/archeryclock-x.log 2>&1"
     echo 'fi'

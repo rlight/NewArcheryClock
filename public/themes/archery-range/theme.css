@@ -359,7 +359,7 @@
   text-shadow: .04em .04em 0 #000, -.03em -.03em 0 #000, 0 0 .25em rgba(255, 110, 0, .7);
 }
 .ar-badges {
-  position: absolute; top: 0; width: calc(var(--u) * 31); height: calc(var(--u) * 75);
+  position: absolute; top: 0; width: calc(var(--u) * 43); height: calc(var(--u) * 75);
   display: flex; flex-direction: column; justify-content: space-evenly; align-items: center;
 }
 .ar-badges.single { justify-content: center; }
@@ -368,6 +368,10 @@
   display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1;
 }
 .ar-b-word { font-size: calc(var(--u) * 5.5); color: #d8c09a; margin-bottom: calc(var(--u) * .6); }
+/* the End plaque is the big one; Next sits smaller below it */
+.ar-badge:first-child { width: calc(var(--u) * 39); height: calc(var(--u) * 42); }
+.ar-badge + .ar-badge { width: calc(var(--u) * 31); height: calc(var(--u) * 26); }
+.ar-badge + .ar-badge .ar-b-word { font-size: calc(var(--u) * 4.5); margin-bottom: calc(var(--u) * .3); }
 .ar-b-next-word { color: var(--go); }
 .ar-b-val { font-family: var(--sp); color: var(--chalk); text-shadow: .03em .03em 0 #000, -.03em -.03em 0 #000, 0 0 .15em rgba(255, 140, 30, .5); }
 .ar-b-next { color: var(--go); text-shadow: .03em .03em 0 #000, -.03em -.03em 0 #000, 0 0 .15em rgba(60, 255, 40, .6); }

@@ -429,7 +429,7 @@
   text-shadow: .04em .04em 0 #000, -.03em -.03em 0 #000, 0 0 .25em rgba(40, 255, 160, .5);
 }
 .ab-badges {
-  position: absolute; top: 0; width: calc(var(--u) * 31); height: calc(var(--u) * 75);
+  position: absolute; top: 0; width: calc(var(--u) * 43); height: calc(var(--u) * 75);
   display: flex; flex-direction: column; justify-content: space-evenly; align-items: center;
 }
 .ab-badges.single { justify-content: center; }
@@ -439,6 +439,9 @@
   padding-bottom: calc(var(--u) * 1.5);
   filter: drop-shadow(0 0 calc(var(--u) * 1.4) rgba(110, 200, 255, .45));
 }
+.ab-badge:first-child { width: calc(var(--u) * 39); height: calc(var(--u) * 44); }
+.ab-badge + .ab-badge { width: calc(var(--u) * 29); height: calc(var(--u) * 27); }
+.ab-badge + .ab-badge .ab-b-word { font-size: calc(var(--u) * 3.6); margin-bottom: calc(var(--u) * .5); }
 .ab-badge .ab-sh-in { display: flex; flex-direction: column; align-items: center; }
 .ab-b-word { font-size: calc(var(--u) * 4.2); color: var(--ice); margin-bottom: calc(var(--u) * 1); text-transform: uppercase; letter-spacing: .06em; }
 .ab-b-next-word { color: var(--aur); }

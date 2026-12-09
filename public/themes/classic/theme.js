@@ -167,6 +167,7 @@ function layout(mode, lightShown, side) {
   st.top = ((H - R * 0.75) / 2) + 'px';
   const u = (n) => `calc(var(--u) * ${n})`;
   const m = els.main.style;
+  m.width = '';
   const L = els.light.col.style;
   if (mode === 'manual') {
     show(els.main, false);
@@ -178,9 +179,11 @@ function layout(mode, lightShown, side) {
     for (const l of [els.lightL, els.lightR]) { l.col.style.top = u(1); l.col.style.setProperty('--lamp', u(22)); }
   } else if (mode === 'idle') {
     show(els.main, true);
-    m.left = side === 'left' ? u(33) : '0px';
+    // a wide badge column so the end number can be really big; the clock block gets the rest
+    m.left = side === 'left' ? u(45) : '0px';
+    m.width = u(88);
     const b = els.badges.style;
-    b.left = side === 'left' ? u(0.5) : u(102);
+    b.left = side === 'left' ? u(0.5) : u(89.5);
   } else {
     show(els.main, true);
     m.left = lightShown && side === 'left' ? u(25) : '0px';
@@ -423,10 +426,10 @@ function renderIdle(s, d) {
   const ampm = d.clock24h ? '' : (H < 12 ? ' AM' : ' PM');
   const withDate = d.clock === 'datetime';
   const banner = (d.bannerText || '').trim();
-  const fit = (len, maxFs, width = 98) => Math.min(maxFs, width / (len * 0.6));
+  const fit = (len, maxFs, width = 86) => Math.min(maxFs, width / (len * 0.6));
   // Tahoma bold digits are ~0.64 em wide, colons ~0.36 em; AM/PM is set at .45 em
   const timeEms = time.replace(/:/g, '').length * 0.64 + (time.match(/:/g) || []).length * 0.36 + (ampm ? 0.45 * 0.68 * 3 : 0);
-  const timeFs = Math.min(withDate ? 25 : 40, 93 / timeEms);
+  const timeFs = Math.min(withDate ? 25 : 40, 82 / timeEms);
   const bannerFs = banner ? fit(banner.length, 8.5) : 0;
   // three date lines share what is left of the 75-unit height
   const lineFs = withDate ? Math.min(15.5, (73 - timeFs * 1.02 - bannerFs * 1.15) / 3 / 1.06) : 0;
@@ -445,12 +448,13 @@ function renderIdle(s, d) {
   const endTxt = (e.practice ? 'P' : '') + (e.number ?? '');
   setText(els.bEndLabel, e.label || 'End');
   setText(els.bEndNum, endTxt);
-  els.bEndNum.style.fontSize = `calc(var(--u) * ${Math.min(19, 30 / (Math.max(2, endTxt.length) * 0.62)).toFixed(2)})`;
+  // the end number is the big one: it tells everyone which end is up next
+  els.bEndNum.style.fontSize = `calc(var(--u) * ${Math.min(30, 40 / (Math.max(2, endTxt.length) * 0.64)).toFixed(2)})`;
   const next = s.details && s.details.next;
   show(els.bNext, !!next);
   if (next) {
     setText(els.bNextVal, next);
-    els.bNextVal.style.fontSize = `calc(var(--u) * ${Math.min(19, 30 / (Math.max(2, next.length) * 0.62)).toFixed(2)})`;
+    els.bNextVal.style.fontSize = `calc(var(--u) * ${Math.min(14, 30 / (Math.max(2, next.length) * 0.64)).toFixed(2)})`;
   }
   toggle(els.badges, 'single', !next);
 }

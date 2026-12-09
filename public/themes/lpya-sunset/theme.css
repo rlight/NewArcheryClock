@@ -240,7 +240,7 @@
 .lp-idle { display: none; }
 .lp-root[data-mode="idle"] .lp-main > :not(.lp-idle) { display: none !important; }
 .lp-root[data-mode="idle"] .lp-idle {
-  position: absolute; inset: calc(var(--u) * 1) 0 calc(var(--u) * .5) calc(var(--u) * 1); width: calc(var(--u) * 99);
+  position: absolute; inset: calc(var(--u) * 1) 0 calc(var(--u) * .5) calc(var(--u) * 1); width: calc(var(--u) * 88);
   display: flex; flex-direction: column; align-items: center; justify-content: space-evenly;
   text-align: center; white-space: nowrap; line-height: 1; text-shadow: var(--outline);
   background: linear-gradient(to bottom, rgba(36,26,43,.86), rgba(23,19,28,.8));
@@ -259,16 +259,17 @@
 .lp-i-year { color: #f7cfe2; }
 .lp-i-banner { color: #fff; text-transform: uppercase; letter-spacing: .03em; }
 .lp-col {
-  position: absolute; top: calc(var(--u) * 1); width: calc(var(--u) * 32); height: calc(var(--u) * 73.5);
+  position: absolute; top: calc(var(--u) * 1); width: calc(var(--u) * 44); height: calc(var(--u) * 73.5);
   display: flex; flex-direction: column; align-items: center; justify-content: space-evenly;
   background: linear-gradient(to bottom, rgba(36,26,43,.86), rgba(23,19,28,.8));
   border: calc(var(--u) * .4) solid rgba(255,255,255,.55); border-radius: calc(var(--u) * 3.2);
   box-shadow: 0 calc(var(--u) * .8) calc(var(--u) * 3) rgba(23,19,28,.6);
   text-shadow: var(--outline);
 }
-.lp-col-logo { width: calc(var(--u) * 13); height: calc(var(--u) * 17); object-fit: contain; }
+.lp-col-logo { width: calc(var(--u) * 10); height: calc(var(--u) * 13); object-fit: contain; }
 .lp-col.single .lp-col-logo { width: calc(var(--u) * 20); height: calc(var(--u) * 26); }
 .lp-badge { display: flex; flex-direction: column; align-items: center; line-height: 1; }
 .lp-b-word { font-size: calc(var(--u) * 5); color: var(--sun); text-transform: uppercase; letter-spacing: .1em; margin-bottom: calc(var(--u) * .6); }
 .lp-b-val { color: #fff; }
+.lp-badge + .lp-badge .lp-b-word { font-size: calc(var(--u) * 4.2); }
 .lp-noanim .lp-farrow { transition: none; }

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.15
+
+- **Bigger end number between ends.** On the between-ends screen (time of day on) the End number is now the
+  biggest thing beside the clock, so archers can read which end is up next from the line; "Next" is a little
+  smaller. Every theme.
+- **Time and date between ends is now the default.** New installs used to start with the time of day off, so
+  the between-ends screen showed nothing useful. Existing installs that still have it off are switched to
+  *Time and date* once, at the first start after updating (Display → Time of day turns it off again).
+- **Dedicated Linux clock:** `install.sh --kiosk` installs `fonts-liberation` (without it the digits came out
+  too wide) and a new `~/.bash_profile` now reads `~/.profile`.
+
 ## 0.1.14
 
 - **Linux (Ubuntu) support.** New `linux/` folder next to `windows/` and `mac/`:

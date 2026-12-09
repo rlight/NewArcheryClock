@@ -456,7 +456,7 @@ function renderIdle(s, d, W, H) {
   const withDate = d.clock === 'datetime';
   const banner = (d.bannerText || '').trim();
   const pad = Math.round(Math.min(W, H) * 0.045);
-  const colW = Math.round(W * 0.26);
+  const colW = Math.round(W * 0.34);   // wide, so the end number can be really big
   const leftW = W - colW - pad * 3;
 
   // left stack (heights as fractions of the free height; gaps share what remains)
@@ -496,24 +496,25 @@ function renderIdle(s, d, W, H) {
   const endLab = (e.label || 'End').toUpperCase();
   const next = s.details && s.details.next;
   const x0 = W - pad - colW;
-  const labH = H * 0.06, valH = H * 0.27;
-  const blockH = labH * 1.5 + valH;
+  // the end number is the big one (it tells everyone which end is up next); Next is smaller
+  const endLabH = H * 0.07, endValH = H * 0.42, nextLabH = H * 0.05, nextValH = H * 0.17;
+  const endH = endTxt ? endLabH * 1.4 + endValH : 0, nextH = next ? nextLabH * 1.4 + nextValH : 0;
   const blocks = (endTxt ? 1 : 0) + (next ? 1 : 0);
-  const g = blocks ? (H - pad * 2 - blocks * blockH) / (blocks + 1) : 0;
+  const g = blocks ? (H - pad * 2 - endH - nextH) / (blocks + 1) : 0;
   let by = pad + g;
   show(els.iEndLab, !!endTxt); show(els.iEnd, !!endTxt);
   if (endTxt) {
     setText(els.iEndLab, endLab);
-    place(els.iEndLab, endLab, x0, by, colW, labH);
+    place(els.iEndLab, endLab, x0, by, colW, endLabH);
     setText(els.iEnd, endTxt);
-    place(els.iEnd, endTxt, x0, by + labH * 1.5, colW, valH, { digits: true, tpl: endTxt.length < 2 ? '00' : undefined });
-    by += blockH + g;
+    place(els.iEnd, endTxt, x0, by + endLabH * 1.4, colW, endValH, { digits: true, tpl: endTxt.length < 2 ? '00' : undefined });
+    by += endH + g;
   }
   show(els.iNextLab, !!next); show(els.iNext, !!next);
   if (next) {
-    place(els.iNextLab, 'NEXT', x0, by, colW, labH);
+    place(els.iNextLab, 'NEXT', x0, by, colW, nextLabH);
     setText(els.iNext, next);
-    place(els.iNext, next, x0, by + labH * 1.5, colW, valH, { tpl: next.length < 2 ? 'AB' : undefined });
+    place(els.iNext, next, x0, by + nextLabH * 1.4, colW, nextValH, { tpl: next.length < 2 ? 'AB' : undefined });
   }
 }
 

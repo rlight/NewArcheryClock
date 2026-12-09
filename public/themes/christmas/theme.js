@@ -325,6 +325,7 @@ function layout(mode, lightShown, side) {
   st.top = stp + 'px';
   const u = (n) => `calc(var(--u) * ${n})`;
   const m = els.main.style;
+  m.width = '';
   const L = els.light.col.style;
   // the moon rises behind the top of the lamp (or End/Next) column; else in the top corner
   let moonX = side === 'left' ? W * 0.06 : W * 0.94, moonY = H * 0.12;
@@ -344,10 +345,12 @@ function layout(mode, lightShown, side) {
     treeX = sl + U * (lightShown ? 26 : 0) + U * 88; treeW = U * 15;
   } else if (mode === 'idle') {
     show(els.main, true);
-    m.left = side === 'left' ? u(33) : '0px';
-    els.badges.style.left = side === 'left' ? u(0.5) : u(102);
-    moonX = sl + (side === 'left' ? U * 16 - U * 6 : U * 117.5 + U * 6); moonY = stp + U * 10;
-    treeX = sl + (side === 'left' ? U * 120 : U * 88); treeW = U * 18;
+    // a wide badge column so the end number can be really big; the clock block gets the rest
+    m.left = side === 'left' ? u(45) : '0px';
+    m.width = u(88);
+    els.badges.style.left = side === 'left' ? u(0.5) : u(89.5);
+    moonX = sl + (side === 'left' ? U * 22 - U * 8 : U * 111 + U * 8); moonY = stp + U * 10;
+    treeX = sl + (side === 'left' ? U * 124 : U * 80); treeW = U * 16;
   } else {
     show(els.main, true);
     m.left = lightShown && side === 'left' ? u(25) : '0px';
@@ -650,12 +653,12 @@ function renderIdle(s, d) {
     if (ampm) h('span', 'xm-i-ampm', els.iTime, ampm);
   }
   // fixed-width cells: width depends only on the character count, so fit once per shape
-  const fsT = fit(els.iTime, time.length + ampm + withDate, withDate ? 24 : 40, 94);
+  const fsT = fit(els.iTime, time.length + ampm + withDate, withDate ? 24 : 40, 84);
   const bannerFs = banner ? 6.5 : 0;
   const lineFs = withDate ? Math.min(13, (72 - fsT * 0.95 - bannerFs * 1.2) / 3 / 1.08) : 0;
   const line = (el, txt, fs, id) => {
     setText(el, txt); show(el, !!txt);
-    if (txt) { el.dataset.fid = id; fit(el, txt, fs, 94); }
+    if (txt) { el.dataset.fid = id; fit(el, txt, fs, 84); }
   };
   line(els.iDay, withDate ? DAYS_LONG[now.getDay()] : '', lineFs, 'day');
   line(els.iDate, withDate ? `${now.getDate()} ${MONTHS_LONG[now.getMonth()]}` : '', lineFs, 'date');
@@ -666,12 +669,13 @@ function renderIdle(s, d) {
   const endTxt = (e.practice ? 'P' : '') + (e.number ?? '');
   setText(els.bEndLabel, e.label || 'End');
   setText(els.bEndNum, endTxt);
-  els.bEndNum.style.fontSize = `calc(var(--u) * ${Math.min(14.5, 20 / (Math.max(2, endTxt.length) * 0.5)).toFixed(2)})`;
+  // the end number is the big one: it tells everyone which end is up next
+  els.bEndNum.style.fontSize = `calc(var(--u) * ${Math.min(27, 35 / (Math.max(2, endTxt.length) * 0.62)).toFixed(2)})`;
   const next = s.details && s.details.next;
   show(els.bNext, !!next);
   if (next) {
     setText(els.bNextVal, next);
-    els.bNextVal.style.fontSize = `calc(var(--u) * ${Math.min(14.5, 20 / (Math.max(2, next.length) * 0.5)).toFixed(2)})`;
+    els.bNextVal.style.fontSize = `calc(var(--u) * ${Math.min(13, 28 / (Math.max(2, next.length) * 0.62)).toFixed(2)})`;
   }
   toggle(els.badges, 'single', !next);
 }

@@ -27,13 +27,16 @@ const DEFAULT_ROUND = {
   manual: { redSignals: 2, orangeSignals: 0, greenSignals: 1 },
 };
 
+// Settings file format. 2: time and date between ends became the default (was off).
+const SETTINGS_VERSION = 2;
+
 const DEFAULTS = {
-  version: 1,
+  version: SETTINGS_VERSION,
   server: { port: 8765 },
   display: {
     theme: 'classic', timeFormat: 'sec', trafficLight: true, trafficSide: 'right',
     showHints: true, hideIcons: false, bannerText: '',
-    clock: 'off', clock24h: false, clockSeconds: true,
+    clock: 'datetime', clock24h: false, clockSeconds: true,
   },
   sound: { enabled: true, sound: 'file:Default.wav', volume: 1 },
   anthem: { choice: 'navy-solo', volume: 1 },
@@ -159,7 +162,7 @@ function validate(s, d = DEFAULTS) {
   const disp = s.display || {}, snd = s.sound || {}, st = s.start || {}, srv = s.server || {}, an = s.anthem || {};
   const scenarioIds = ['--', ...SLOTS, ...PRESETS.map((p) => p.id)];
   return {
-    version: 1,
+    version: SETTINGS_VERSION,
     server: { port: int(srv.port, 1, 65535, d.server.port) },
     display: {
       theme: typeof disp.theme === 'string' && /^[a-z0-9-]{1,40}$/.test(disp.theme) ? disp.theme : d.display.theme,
@@ -225,6 +228,11 @@ function loadSettings() {
     if (p) s.round = clone(p.round);
     writeJson(SETTINGS_FILE, s);
   } else {
+    if (!(raw.version >= 2)) {
+      // older installs saved the old default (clock off): switch them to time and date once
+      if (s.display.clock === 'off') s.display.clock = 'datetime';
+      writeJson(SETTINGS_FILE, s);   // before the start-up round replaces the saved one
+    }
     const startRound = startupRound(s);
     if (startRound) s.round = startRound;
   }

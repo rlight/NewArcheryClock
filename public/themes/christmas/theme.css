@@ -434,12 +434,15 @@
   text-shadow: .04em .04em 0 #000, -.03em -.03em 0 #000, .03em -.03em 0 #000, -.03em .03em 0 #000, 0 0 .25em rgba(255, 200, 100, .55);
 }
 .xm-badges {
-  position: absolute; top: 0; width: calc(var(--u) * 31); height: calc(var(--u) * 75);
+  position: absolute; top: 0; width: calc(var(--u) * 43); height: calc(var(--u) * 75);
   display: flex; flex-direction: column; justify-content: space-evenly; align-items: center;
   padding-top: calc(var(--u) * 2);
 }
 .xm-badges.single { justify-content: center; }
-.xm-badge { width: calc(var(--u) * 27); height: calc(var(--u) * 32); flex: none; }
-.xm-badge .xm-tag-f { padding-top: calc(var(--u) * 5); line-height: 1; }
+.xm-badge { width: calc(var(--u) * 39); height: calc(var(--u) * 42); flex: none; }
+.xm-badge .xm-tag-f { padding-top: calc(var(--u) * 5.5); line-height: 1; }
+.xm-badge + .xm-badge { width: calc(var(--u) * 31); height: calc(var(--u) * 25); }
+.xm-badge + .xm-badge .xm-tag-f { padding-top: calc(var(--u) * 4.5); }
+.xm-badge + .xm-badge .xm-b-word { font-size: calc(var(--u) * 4.5); margin-bottom: calc(var(--u) * .4); }
 .xm-b-word { font-family: var(--wd); font-size: calc(var(--u) * 5.5); color: var(--gold); margin-bottom: calc(var(--u) * .8); }
 .xm-b-val { font-family: var(--dg); font-weight: 900; color: var(--cream); text-shadow: .03em .03em 0 #000, -.03em -.03em 0 #000, 0 0 .15em rgba(255, 220, 140, .45); }
