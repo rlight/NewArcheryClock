@@ -70,19 +70,19 @@
 
 /* ---------- detail letters / top-bottom / archer ---------- */
 .cl-letters {
-  position: absolute; left: 0; top: calc(var(--u) * 41); width: calc(var(--u) * 100);
+  position: absolute; left: calc(var(--u) * 33); top: calc(var(--u) * 41); width: calc(var(--u) * 67);
   display: flex; justify-content: center;
-  font-size: calc(var(--u) * 23); line-height: 1;
+  font-size: calc(var(--u) * 21); line-height: 1;
 }
-.cl-letter { display: block; width: calc(var(--u) * 19); text-align: center; color: #808080; }
+.cl-letter { display: block; width: calc(var(--u) * 16.5); text-align: center; color: #808080; }
 .cl-letter.on { color: #00ff00; }
-.cl-letters[data-n="5"] { font-size: calc(var(--u) * 20.5); }
-.cl-letters[data-n="5"] .cl-letter { width: calc(var(--u) * 17); }
-.cl-letters[data-n="6"] { font-size: calc(var(--u) * 18.5); }
-.cl-letters[data-n="6"] .cl-letter { width: calc(var(--u) * 14); }
+.cl-letters[data-n="5"] { font-size: calc(var(--u) * 17); }
+.cl-letters[data-n="5"] .cl-letter { width: calc(var(--u) * 13.4); }
+.cl-letters[data-n="6"] { font-size: calc(var(--u) * 14.5); }
+.cl-letters[data-n="6"] .cl-letter { width: calc(var(--u) * 11.2); }
 
 .cl-tb, .cl-archer, .cl-so {
-  position: absolute; left: 0; top: calc(var(--u) * 41); width: calc(var(--u) * 100);
+  position: absolute; left: calc(var(--u) * 33); top: calc(var(--u) * 41); width: calc(var(--u) * 67);
   text-align: center; line-height: 1; white-space: nowrap;
 }
 .cl-tb-big { font-size: calc(var(--u) * 23); color: #00ff00; }
@@ -92,12 +92,13 @@
 
 /* ---------- end / turn ---------- */
 .cl-end, .cl-turn { position: absolute; top: calc(var(--u) * 45); line-height: 1; color: #c0c0c0; }
-.cl-end { left: calc(var(--u) * 2.5); }
+.cl-end { left: calc(var(--u) * 0); top: calc(var(--u) * 41.5); width: calc(var(--u) * 33); text-align: center; }
 .cl-turn { right: calc(var(--u) * 2.5); text-align: right; }
-.cl-label { font-size: calc(var(--u) * 3.5); margin-bottom: calc(var(--u) * .6); }
-.cl-num { font-size: calc(var(--u) * 9); }
+.cl-label { font-size: calc(var(--u) * 3.6); margin-bottom: calc(var(--u) * .2); }
+.cl-num { font-size: calc(var(--u) * 29); }
+.cl-end .cl-num-row { line-height: .8; }
 .cl-num-row { white-space: nowrap; }
-.cl-p { font-size: calc(var(--u) * 5); margin-right: calc(var(--u) * .8); color: #c0c0c0; }
+.cl-p { font-size: calc(var(--u) * 8); margin-right: calc(var(--u) * .8); color: #c0c0c0; }
 .cl-hide-labels .cl-label, .cl-hide-labels .cl-frole, .cl-hide-labels .cl-farrow-label { visibility: hidden; }
 
 /* ---------- bottom line: Next badge + banner ---------- */
@@ -123,7 +124,7 @@
 }
 
 .cl-bigdate {
-  position: absolute; left: calc(var(--u) * 13); width: calc(var(--u) * 74); top: calc(var(--u) * 44);
+  position: absolute; left: calc(var(--u) * 33); width: calc(var(--u) * 66); top: calc(var(--u) * 44);
   text-align: center; white-space: nowrap; line-height: 1.12; color: #d8d8d8;
   font-size: calc(var(--u) * var(--dfs, 11));
 }

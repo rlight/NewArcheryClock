@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.16
+
+- **Much bigger end number while shooting.** In every theme the End number on the running screen is now
+  about a third taller than the detail letters (it used to be about half their height), with a small label,
+  so archers can read it from the shooting line. The detail letters move over to make room.
+- **Only WALK UP is spelled out.** The phase word no longer says SHOOT or LAST 30 (or Warning / Last n seconds);
+  the lights and the digit colour already say that. WALK UP still shows during the walk-up; PAUSED, HOLD and
+  NO TIME LIMIT still show because they mean the clock is not counting normally.
+- **Retro LED:** a practice end reads "P1" instead of "1P".
+
 ## 0.1.15
 
 - **Bigger end number between ends.** On the between-ends screen (time of day on) the End number is now the

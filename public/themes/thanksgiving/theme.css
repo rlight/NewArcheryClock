@@ -169,14 +169,15 @@
 .tg-lamp-green.on svg  { filter: drop-shadow(0 0 calc(var(--lamp) * .14) rgba(40, 255, 40, .85)); }
 
 /* ---------- detail letters ---------- */
+/* letters sit right of the (wide) end sign */
 .tg-letters {
-  position: absolute; left: 0; top: calc(var(--u) * 43); width: calc(var(--u) * 100); height: calc(var(--u) * 20.5);
-  display: flex; justify-content: center; gap: calc(var(--u) * 2);
-  --tw: 16; --lf: 16;
+  position: absolute; left: calc(var(--u) * 31); top: calc(var(--u) * 43); width: calc(var(--u) * 69); height: calc(var(--u) * 20.5);
+  display: flex; justify-content: center; gap: calc(var(--u) * 1.6);
+  --tw: 15; --lf: 16;
 }
-.tg-letters[data-n="2"], .tg-letters[data-n="3"] { --tw: 19; --lf: 17; gap: calc(var(--u) * 3); }
-.tg-letters[data-n="5"] { --tw: 13; --lf: 13; gap: calc(var(--u) * 1.5); }
-.tg-letters[data-n="6"] { --tw: 11; --lf: 11.5; gap: calc(var(--u) * 1.2); }
+.tg-letters[data-n="2"], .tg-letters[data-n="3"] { --tw: 18; --lf: 17; gap: calc(var(--u) * 2.5); }
+.tg-letters[data-n="5"] { --tw: 12.5; --lf: 13; gap: calc(var(--u) * 1.2); }
+.tg-letters[data-n="6"] { --tw: 10.6; --lf: 11; gap: calc(var(--u) * 1); }
 .tg-letter {
   width: calc(var(--u) * var(--tw)); height: 100%;
   display: flex; align-items: center; justify-content: center; padding-top: calc(var(--u) * .8);
@@ -192,7 +193,7 @@
 }
 
 .tg-tb, .tg-archer, .tg-so {
-  position: absolute; left: calc(var(--u) * 16); top: calc(var(--u) * 43); width: calc(var(--u) * 68); height: calc(var(--u) * 20.5);
+  position: absolute; left: calc(var(--u) * 31); top: calc(var(--u) * 43); width: calc(var(--u) * 68); height: calc(var(--u) * 20.5);
   display: block; padding-top: calc(var(--u) * 2.4);
   text-align: center; line-height: 1; white-space: nowrap;
 }
@@ -201,15 +202,18 @@
 .tg-archer-word { font-size: calc(var(--u) * 7.5); color: var(--cream); margin-right: calc(var(--u) * 3); letter-spacing: .04em; text-shadow: 0 .05em 0 #000; }
 
 /* ---------- end sign ---------- */
+/* big: the end number is ~1.35x the detail letters, the biggest thing in the row */
 .tg-end {
-  position: absolute; left: calc(var(--u) * 0.5); top: calc(var(--u) * 43); width: calc(var(--u) * 14); height: calc(var(--u) * 20.5);
+  position: absolute; left: calc(var(--u) * 0.5); top: calc(var(--u) * 42); width: calc(var(--u) * 29); height: calc(var(--u) * 23.2);
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   line-height: 1; color: var(--cream); text-align: center;
 }
-.tg-label { font-size: calc(var(--u) * 3.6); color: var(--wheat); margin-bottom: calc(var(--u) * .8); letter-spacing: .04em; }
-.tg-num { font-family: var(--num); font-size: calc(var(--u) * 9); color: var(--cream); }
+.tg-label { font-size: calc(var(--u) * 3.6); color: var(--wheat); margin-bottom: calc(var(--u) * .3); letter-spacing: .04em; }
+.tg-end .tg-label { font-size: calc(var(--u) * 2.8); margin-bottom: 0; }
+.tg-num { font-family: var(--num); font-size: calc(var(--u) * 22.3); color: var(--cream); }
 .tg-num-row { white-space: nowrap; }
-.tg-p { font-family: var(--num); font-size: calc(var(--u) * 5); margin-right: calc(var(--u) * .3); color: var(--wheat); }
+.tg-end .tg-num-row { line-height: .82; }
+.tg-p { font-family: var(--num); font-size: calc(var(--u) * 14); margin-right: calc(var(--u) * .3); color: var(--wheat); }
 .tg-hide-labels .tg-label, .tg-hide-labels .tg-frole, .tg-hide-labels .tg-farrow-label { visibility: hidden; }
 
 /* ---------- bottom line: Next + banner + date ---------- */

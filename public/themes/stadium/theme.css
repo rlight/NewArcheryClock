@@ -153,12 +153,16 @@
 .st-tag { font-size: min(8vh, 5vw); letter-spacing: .15em; color: var(--text); padding: .2em .5em .1em; border: .4vmin solid var(--edge-hi); border-radius: .6vmin; }
 
 /* rail: end number + traffic light */
-.st-rail { flex: none; width: min(23vw, 36vh); display: flex; flex-direction: column; gap: 2vh; }
-.st-endp { flex: none; height: 31vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2vh; }
-.st-root.st-nolight .st-endp { height: 40vh; }
+/* the end number is read from the shooting line: a wide rail and a tall End panel */
+.st-rail { flex: none; width: min(28vw, 46vh); display: flex; flex-direction: column; gap: 2vh; }
+.st-endp { flex: none; height: 40vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1vh; }
+.st-root.st-nolight .st-endp { height: 50vh; }
 .st-val { font-size: min(21vh, 13vw); color: var(--text); padding-top: .06em; white-space: nowrap; }
 .st-val[data-len="3"] { font-size: min(16vh, 10vw); }
 .st-val[data-len="4"] { font-size: min(12vh, 7.5vw); }
+.st-endp .st-val { font-size: min(30vh, 16vw); }
+.st-endp .st-val[data-len="3"] { font-size: min(24vh, 12.5vw); }
+.st-endp .st-val[data-len="4"] { font-size: min(18vh, 9.5vw); }
 
 .st-lamps { display: flex; gap: 1.6vh; }
 .st-lamps-rail { flex: 1 1 auto; min-height: 0; flex-direction: column; padding: 1.6vh; background: #05080f;

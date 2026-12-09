@@ -316,14 +316,17 @@
 
 /* ---------- end tombstone ---------- */
 .hw-end {
-  position: absolute; left: calc(var(--u) * 0.5); top: calc(var(--u) * 43); width: calc(var(--u) * 13); height: calc(var(--u) * 20.5);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: calc(var(--u) * 1.5);
+  position: absolute; left: calc(var(--u) * 0.5); top: calc(var(--u) * 40.5); width: calc(var(--u) * 27); height: calc(var(--u) * 25);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: calc(var(--u) * 2);
   line-height: 1; color: var(--bone); text-align: center;
 }
-.hw-label { font-size: calc(var(--u) * 3.4); color: #b8b0cc; margin-bottom: calc(var(--u) * .5); letter-spacing: .04em; }
+.hw-label { font-size: calc(var(--u) * 2.8); color: #b8b0cc; margin-bottom: calc(var(--u) * .1); letter-spacing: .04em; }
 .hw-num { font-size: calc(var(--u) * 9.5); color: var(--bone); text-shadow: 0 0 calc(var(--u) * 1) rgba(255, 140, 30, .45); }
 .hw-num-row { white-space: nowrap; }
 .hw-p { font-size: calc(var(--u) * 5.5); margin-right: calc(var(--u) * .4); color: var(--pumpkin); }
+/* the big end tombstone takes the left of the details row: the letters centre in what is left */
+.hw-endon > .hw-letters, .hw-endon > .hw-tb, .hw-endon > .hw-archer, .hw-endon > .hw-so { left: calc(var(--u) * 29); width: calc(var(--u) * 71); }
+.hw-endon > .hw-letters { gap: calc(var(--u) * 1.5); }
 .hw-hide-labels .hw-label, .hw-hide-labels .hw-frole, .hw-hide-labels .hw-farrow-label { visibility: hidden; }
 
 /* ---------- bottom line: Next + banner + date ---------- */

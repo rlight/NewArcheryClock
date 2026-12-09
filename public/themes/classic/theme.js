@@ -285,8 +285,15 @@ function render(s) {
   show(els.endBox, endOn);
   if (endOn) {
     setText(els.endLabel, e.label || 'End');
-    setText(els.endNum, finals ? s.finals.arrow : e.number);
+    const num = String(finals ? s.finals.arrow : e.number);
+    setText(els.endNum, num);
     show(els.endP, !!e.practice);
+    // ~1.35x the detail letters (21): the biggest thing in the row; 12 fits the 33-unit column
+    // at full size, P10 / P12 shrink to fit
+    const len = num.length + (e.practice ? 0.6 : 0);
+    const nfs = Math.min(29, 31 / (len * 0.58));
+    els.endNum.style.fontSize = `calc(var(--u) * ${nfs.toFixed(2)})`;
+    els.endP.style.fontSize = `calc(var(--u) * ${(nfs * 0.5).toFixed(2)})`;
   }
   // The turn number is not shown on the range display (the detail letters already say who shoots);
   // the operator still sees and changes it on the control page.

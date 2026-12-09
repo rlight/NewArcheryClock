@@ -260,15 +260,18 @@
 
 /* ---------- end shield ---------- */
 .ab-end {
-  position: absolute; left: calc(var(--u) * 0.3); top: calc(var(--u) * 43); width: calc(var(--u) * 13.5); height: calc(var(--u) * 21);
+  position: absolute; left: calc(var(--u) * 0.3); top: calc(var(--u) * 41); width: calc(var(--u) * 27); height: calc(var(--u) * 25);
   display: flex; align-items: center; justify-content: center; padding-bottom: calc(var(--u) * 1);
   line-height: 1; text-align: center; --rim: calc(var(--u) * .5);
 }
 .ab-end .ab-sh-in { display: flex; flex-direction: column; align-items: center; }
-.ab-label { font-size: calc(var(--u) * 2.9); color: var(--ice); margin-bottom: calc(var(--u) * .7); letter-spacing: .06em; text-transform: uppercase; }
+.ab-label { font-size: calc(var(--u) * 2.6); color: var(--ice); margin-bottom: calc(var(--u) * .2); letter-spacing: .06em; text-transform: uppercase; }
 .ab-num { font-size: calc(var(--u) * 8); color: var(--snow); text-shadow: 0 0 calc(var(--u) * 1) rgba(110, 200, 255, .6); }
 .ab-num-row { white-space: nowrap; }
-.ab-p { font-size: calc(var(--u) * 4.6); margin-right: calc(var(--u) * .3); color: var(--aur); }
+.ab-p { font-size: calc(var(--u) * 7.5); margin-right: calc(var(--u) * .3); color: var(--aur); }
+/* the big end shield takes the left of the details row: the letters centre in what is left */
+.ab-endon > .ab-letters, .ab-endon > .ab-tb { left: calc(var(--u) * 28.5); width: calc(var(--u) * 71.5); gap: calc(var(--u) * 1.4); }
+.ab-endon > .ab-archer, .ab-endon > .ab-so { left: calc(var(--u) * 28.5); width: calc(var(--u) * 71.5); }
 .ab-hide-labels .ab-label, .ab-hide-labels .ab-frole, .ab-hide-labels .ab-farrow-label { visibility: hidden; }
 
 /* ---------- bottom line: Next + banner + date ---------- */

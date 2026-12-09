@@ -391,15 +391,9 @@ function fit(el, key, maxFs, widthU) {
   return fs;
 }
 
-/** Phase word for a colour (the safety signal in words). */
+/** Phase word: only the walk-up call is spelled out (the lamps and digits say the rest). */
 function phaseWord(s, color) {
-  if (color === 'green') return 'SHOOT';
-  if (color === 'orange') {
-    const n = Number(s.warningSeconds);
-    return n > 0 ? `LAST ${n}` : 'LAST SECONDS';
-  }
-  if (color === 'red') return s.phase === 'red' ? 'WALK UP' : 'WAIT';
-  return '';
+  return color === 'red' && s.phase === 'red' ? 'WALK UP' : '';
 }
 
 function render(s) {
@@ -510,8 +504,14 @@ function render(s) {
   show(els.endBox, endOn);
   if (endOn) {
     setText(els.endLabel, e.label || 'End');
-    setText(els.endNum, finals ? s.finals.arrow : e.number);
+    const num = String(finals ? s.finals.arrow : e.number);
+    setText(els.endNum, num);
     show(els.endP, !!e.practice);
+    // ~1.35x the detail letters (15): the biggest thing in the row; P10 / 12 shrink to fit the tag
+    const len = num.length + (e.practice ? 0.5 : 0);
+    const nfs = Math.min(20, 23 / (len * 0.66));
+    els.endNum.style.fontSize = `calc(var(--u) * ${nfs.toFixed(2)})`;
+    els.endP.style.fontSize = `calc(var(--u) * ${(nfs * 0.5).toFixed(2)})`;
   }
 
   // bottom line: Next + banner + date (WAIT only)

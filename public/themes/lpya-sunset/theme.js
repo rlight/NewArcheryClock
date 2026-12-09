@@ -319,7 +319,8 @@ function layout(mode, lightShown, side) {
 
 // ---------------------------------------------------------------- render
 
-const BAND = { green: 'Shoot', orange: 'Warning', blue: 'Get ready' };
+// running, the band names only the walk-up (red) phase; green and yellow speak for themselves
+const BAND = { blue: 'Get ready' };
 
 function render(s) {
   if (!els || !s) return;
@@ -442,7 +443,9 @@ function render(s) {
     const n = finals ? s.finals.arrow : e.number;
     setText(els.endNum, n);
     show(els.endP, !!e.practice && !finals);
-    setFs(els.endNum, String(n).length > 2 ? 8 : 11);
+    const len = String(n).length + (e.practice && !finals ? 1 : 0);
+    setFs(els.endNum, len > 2 ? 15.5 : 21);
+    setFs(els.endP, len > 2 ? 11 : 14.5);
   }
   // small logo beside the details row while running
   show(els.logo, mode === 'std' && !countdown);

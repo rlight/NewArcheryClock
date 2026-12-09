@@ -177,11 +177,8 @@ function unmount() {
 function phaseWord(color, s) {
   switch (color) {
     case 'red': return 'Walk up';
-    case 'green': return 'Shoot';
-    case 'orange': {
-      const n = s.warningSeconds;
-      return n > 0 ? `Last ${n}` : 'Warning';
-    }
+    // shooting and the yellow warning are not spelled out: only the walk-up call is
+    case 'green': case 'orange': return '';
     case 'blue': return 'Match starts in';
     default: return 'Wait';
   }

@@ -463,8 +463,13 @@ function render(s) {
   show(els.endBox, endOn);
   if (endOn) {
     setText(els.endLabel, e.label || 'End');
-    setText(els.endNum, finals ? s.finals.arrow : e.number);
+    const num = finals ? s.finals.arrow : e.number;
+    setText(els.endNum, num);
     show(els.endP, !!e.practice);
+    // three characters (P10, 100) would overflow the sign at full size
+    const long = String(num).length + (e.practice ? 1 : 0) > 2;
+    els.endNum.style.fontSize = long ? 'calc(var(--u) * 16)' : '';
+    els.endP.style.fontSize = long ? 'calc(var(--u) * 10.5)' : '';
   }
 
   // bottom line: Next + banner + date (WAIT only)
@@ -630,9 +635,8 @@ function renderIdle(s, d) {
   toggle(els.badges, 'single', !next);
 }
 
+/** Only the walk-up (red) phase is spelled out; green and yellow speak for themselves. */
 function phaseWord(s, color) {
-  if (color === 'green') return 'SHOOT';
-  if (color === 'orange') { const n = Number(s.warningSeconds); return n > 0 ? `LAST ${n}` : 'LAST SECONDS'; }
   if (color === 'red') return s.phase === 'red' ? 'WALK UP' : 'STOP';
   return '';
 }

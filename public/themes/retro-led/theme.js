@@ -342,13 +342,14 @@ function buildLetters(L, x, y, lg) {
 }
 
 /** Small 2-digit dot number (end / target); returns { width, set(n, color) }. */
-function smallNumber(L, x, y, p, digits = 2) {
+function smallNumber(L, x, y, p, digits = 2, leftAlign = false) {
   const ds = Array.from({ length: digits }, (_, i) => seg7(L, x + i * 9.5 * p, y, p));
   return {
     width: (digits - 1) * 9.5 * p + 7 * p,
     set(n, color) {
       let t = n == null ? '' : String(n);
-      t = t.slice(-digits).padStart(digits, ' ');
+      t = t.slice(-digits);
+      t = leftAlign ? t.padEnd(digits, ' ') : t.padStart(digits, ' ');
       ds.forEach((d, i) => d.set(t[i], color));
     },
   };
@@ -492,19 +493,30 @@ function buildStd(o) {
   const width = x - GAP;
   // bottom row
   const by = MAIN_TOP + MAIN_SPAN + 2.6;
-  // between ends (time of day up) the end number is the big one: it tells everyone which end is next
+  // the end number has to be readable from the shooting line: big while shooting, bigger still between
+  // ends (time of day up), where it tells everyone which end is next. Finals keep the small ARROW counter.
   const bigEnd = !!o.clock && !o.finalsView && o.end;
-  const sp = bigEnd ? 0.72 : 0.3;
-  const ls = bigEnd ? 2.0 : 1.0;           // END label size
+  // seg7 is 14 pitches tall, a detail letter 6 units (2 per column): 0.65 → a full digit is ~1.5x the
+  // letters and even a "1" (12 pitches lit) is ~1.3x
+  const sp = o.finalsView ? 0.3 : bigEnd ? 0.72 : 0.65;
+  const ls = o.finalsView ? 1.0 : bigEnd ? 2.0 : 1.6;           // END label size
   const lx = o.finalsView ? 4.6 : 3.3 * ls;
+  let endRight = 0;
   if (o.end) {
     w.endLabel = silk(L, 0, by - 0.2 + 7 * sp + 0.2 * ls, o.finalsView ? 'ARROW' : 'END', ls, 'start');
-    w.end = smallNumber(L, lx, by - 0.2, sp);
-    w.practice = matrix(L, lx + w.end.width + 1.0 * sp / 0.3, by - 0.2 + 1.5 * sp, 1.83 * sp);
+    if (o.finalsView) {
+      w.end = smallNumber(L, lx, by - 0.2, sp);
+      w.practice = matrix(L, lx + w.end.width + 1.0 * sp / 0.3, by - 0.2 + 1.5 * sp, 1.83 * sp);
+      endRight = lx + w.end.width + (1.0 + 2.2) * sp / 0.3 + 2.5 * sp;
+    } else {
+      // practice ends read "P1": the P sits in front of the number
+      w.practice = matrix(L, lx, by - 0.2 + 1.5 * sp, 1.83 * sp);
+      w.end = smallNumber(L, lx + 5 * 1.83 * sp + 2.5 * sp, by - 0.2, sp, 2, true);
+      endRight = lx + 5 * 1.83 * sp + 2.5 * sp + w.end.width;
+    }
   }
-  // status indicators, centred under the time area
-  // centred in the free space right of the end block
-  const leftEdge = o.end ? lx + 9.5 * sp + 7 * sp + (1.0 + 2.2) * sp / 0.3 + 1.5 : 0;
+  // status indicators, centred in the free space right of the end block
+  const leftEdge = o.end ? endRight + 1.5 : 0;
   const rightEdge = width;
   const ix = Math.max(leftEdge, (leftEdge + rightEdge) / 2 - 9.6);
   const iy = by - 0.2 + 7 * sp - 0.2;

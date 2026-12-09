@@ -80,21 +80,21 @@
 
 /* ---------- details row ---------- */
 .lp-row {
-  position: absolute; left: calc(var(--u) * 17); top: calc(var(--u) * 45); width: calc(var(--u) * 66); height: calc(var(--u) * 18.5);
+  position: absolute; left: calc(var(--u) * 33); top: calc(var(--u) * 45); width: calc(var(--u) * 52.5); height: calc(var(--u) * 18.5);
   display: flex; align-items: center; justify-content: center;
   background: var(--glass); border: calc(var(--u) * .3) solid var(--glass-edge); border-radius: calc(var(--u) * 2.4);
   line-height: 1; white-space: nowrap; text-shadow: var(--outline);
 }
 .lp-letters { display: flex; justify-content: center; font-size: calc(var(--u) * 15.5); }
-.lp-letter { display: block; width: calc(var(--u) * 15); text-align: center; color: rgba(255,255,255,.22); text-shadow: none; position: relative; }
+.lp-letter { display: block; width: calc(var(--u) * 12.6); text-align: center; color: rgba(255,255,255,.22); text-shadow: none; position: relative; }
 .lp-letter.on { color: #fff; text-shadow: var(--outline), 0 0 .25em rgba(251,192,45,.55); }
 .lp-letter.on::after {
   content: ""; position: absolute; left: 22%; right: 22%; bottom: -.1em; height: .07em; border-radius: .04em; background: var(--sun);
 }
-.lp-letters[data-n="5"] { font-size: calc(var(--u) * 13.5); }
-.lp-letters[data-n="5"] .lp-letter { width: calc(var(--u) * 12.6); }
-.lp-letters[data-n="6"] { font-size: calc(var(--u) * 12); }
-.lp-letters[data-n="6"] .lp-letter { width: calc(var(--u) * 10.6); }
+.lp-letters[data-n="5"] { font-size: calc(var(--u) * 13); }
+.lp-letters[data-n="5"] .lp-letter { width: calc(var(--u) * 10.2); }
+.lp-letters[data-n="6"] { font-size: calc(var(--u) * 11); }
+.lp-letters[data-n="6"] .lp-letter { width: calc(var(--u) * 8.5); }
 .lp-tb-big { font-size: calc(var(--u) * 15.5); color: #fff; }
 .lp-tb-small { font-size: calc(var(--u) * 10.5); color: var(--sun); }
 .lp-archer { display: flex; align-items: baseline; gap: calc(var(--u) * 3); }
@@ -103,19 +103,22 @@
 .lp-bigdate { width: max-content; color: #fff; }
 
 /* ---------- end card + logo ---------- */
+/* the end card is big: its number is ~1.35x the detail letters, the biggest thing in the row */
 .lp-end {
-  position: absolute; left: calc(var(--u) * 1); top: calc(var(--u) * 45); width: calc(var(--u) * 15); height: calc(var(--u) * 18.5);
+  position: absolute; left: calc(var(--u) * 1); top: calc(var(--u) * 43.8); width: calc(var(--u) * 31); height: calc(var(--u) * 20.6);
   display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1;
   background: var(--glass); border: calc(var(--u) * .3) solid var(--glass-edge); border-radius: calc(var(--u) * 2.4);
   text-shadow: var(--outline);
 }
 .lp-label { font-size: calc(var(--u) * 3.2); color: var(--sun); text-transform: uppercase; letter-spacing: .08em; }
-.lp-end-row { white-space: nowrap; margin-top: calc(var(--u) * .8); }
-.lp-end-num { font-size: calc(var(--u) * 11); color: #fff; }
-.lp-p { font-size: calc(var(--u) * 6); color: var(--sun); margin-right: calc(var(--u) * .4); }
+.lp-end .lp-label { font-size: calc(var(--u) * 2.4); }
+.lp-end-row { white-space: nowrap; margin-top: calc(var(--u) * .2); }
+.lp-end .lp-end-row { line-height: .8; margin-top: calc(var(--u) * .4); }
+.lp-end-num { font-size: calc(var(--u) * 15.5); color: #fff; }
+.lp-p { font-size: calc(var(--u) * 11); color: var(--sun); margin-right: calc(var(--u) * .4); }
 .lp-hide-labels .lp-label, .lp-hide-labels .lp-frole { visibility: hidden; }
 .lp-logo-sm {
-  position: absolute; left: calc(var(--u) * 85); top: calc(var(--u) * 44.2); width: calc(var(--u) * 14); height: calc(var(--u) * 20);
+  position: absolute; left: calc(var(--u) * 86); top: calc(var(--u) * 44.2); width: calc(var(--u) * 13); height: calc(var(--u) * 20);
   object-fit: contain; filter: drop-shadow(0 calc(var(--u) * .3) calc(var(--u) * .8) rgba(23,19,28,.8));
 }
 

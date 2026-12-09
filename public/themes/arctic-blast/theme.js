@@ -453,10 +453,8 @@ function fit(el, key, maxFs, widthU) {
 }
 
 function phaseWord(color, s) {
-  if (color === 'red') return 'TO THE LINE';
-  if (color === 'green') return 'SHOOT';
-  if (color === 'orange') return s.warningSeconds > 0 ? `LAST ${s.warningSeconds}` : 'FINISH';
-  return '';
+  // only the walk-up is spelled out; the digits and lamps say shoot / last seconds
+  return color === 'red' ? 'TO THE LINE' : '';
 }
 
 function render(s) {
@@ -564,12 +562,18 @@ function render(s) {
   const e = s.end || {};
   const endOn = mode === 'std' && e.visible !== false && e.number != null && !countdown && !emergency;
   show(els.endBox, endOn);
+  toggle(els.main, 'ab-endon', endOn);
   if (endOn) {
     const lbl = e.label || 'End';
     setText(els.endLabel, lbl);
-    setFs(els.endLabel, Math.min(2.9, 9.6 / (lbl.length * 0.78)));
-    setText(els.endNum, finals ? s.finals.arrow : e.number);
+    setFs(els.endLabel, Math.min(2.6, 12 / (lbl.length * 0.78)));
+    const num = String(finals ? s.finals.arrow : e.number);
+    setText(els.endNum, num);
     show(els.endP, !!e.practice);
+    // the biggest thing in the details row (detail letters are 12.5): smaller only for long numbers
+    const nfs = Math.min(17, 22 / ((num.length + (e.practice ? 0.6 : 0)) * 0.66));
+    setFs(els.endNum, nfs);
+    setFs(els.endP, nfs * 0.6);
   }
 
   // bottom line: Next + banner + date (WAIT only)

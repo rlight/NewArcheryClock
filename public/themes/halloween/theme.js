@@ -597,10 +597,16 @@ function render(s) {
   const e = s.end || {};
   const endOn = mode === 'std' && e.visible !== false && e.number != null && !countdown && !emergency;
   show(els.endBox, endOn);
+  toggle(els.main, 'hw-endon', endOn);
   if (endOn) {
     setText(els.endLabel, e.label || 'End');
-    setText(els.endNum, finals ? s.finals.arrow : e.number);
+    const num = String(finals ? s.finals.arrow : e.number);
+    setText(els.endNum, num);
     show(els.endP, !!e.practice);
+    // the biggest thing in the details row (~1.35x the 17u detail letters): smaller only for long numbers
+    const nfs = Math.min(22, 25 / ((num.length + (e.practice ? 0.6 : 0)) * 0.5));
+    els.endNum.style.fontSize = `calc(var(--u) * ${nfs.toFixed(2)})`;
+    els.endP.style.fontSize = `calc(var(--u) * ${(nfs * 0.6).toFixed(2)})`;
   }
 
   // bottom line: Next + banner + date (WAIT only)

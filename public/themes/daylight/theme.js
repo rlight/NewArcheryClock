@@ -148,15 +148,9 @@ function setColors(el, color) {
   css(el, 'color', FG[color] || FG.idle);
 }
 
-function orangeWord(s) {
-  const n = Number(s.warningSeconds);
-  return n > 0 ? `LAST ${n} SECONDS` : 'LAST SECONDS';
-}
-
+/** Only the walk-up (red) phase is spelled out; green and yellow speak for themselves. */
 function phaseWord(s, color, seconds) {
   if (s.phase === 'red') return 'WALK UP';
-  if (color === 'green') return 'SHOOT';
-  if (color === 'orange') return orangeWord(s);
   if (color === 'red') return 'WAIT';
   return '';
 }
@@ -189,8 +183,8 @@ function renderStrip(W, H, Hs, st) {
 
   show(els.sLeft, !!(st.lab || st.val));
   setText(els.sLab, st.lab); setText(els.sVal, st.val);
-  els.sLab.style.fontSize = Math.round(Hs * 0.3) + 'px';
-  els.sVal.style.fontSize = Math.round(Hs * (st.valSmall ? 0.5 : 0.78)) + 'px';
+  els.sLab.style.fontSize = Math.round(Hs * (st.valBig ? 0.24 : 0.3)) + 'px';
+  els.sVal.style.fontSize = Math.round(Hs * (st.valSmall ? 0.5 : st.valBig ? 0.9 : 0.78)) + 'px';
   els.sVal.style.fontFamily = st.valDigits ? DIGIT_FONT : '';
   els.sVal.style.fontWeight = st.valDigits ? DIGIT_W : '';
 
@@ -199,7 +193,7 @@ function renderStrip(W, H, Hs, st) {
   mid.style.gap = Math.round(Hs * 0.22) + 'px';
   for (const it of st.mid || []) {
     const e = h('span', 'dl-s-item' + (it.cls ? ' ' + it.cls : ''), mid, it.t);
-    e.style.fontSize = Math.round(Hs * (it.size || 0.78)) + 'px';
+    e.style.fontSize = Math.round(Hs * (it.size || st.itemSize || 0.78)) + 'px';
   }
   show(mid, !!(st.mid && st.mid.length));
 
@@ -263,7 +257,8 @@ function render(s) {
   const T = Math.round(Math.min(W, H) * 0.035);
   if (framed) els.haz.style.setProperty('--t', T + 'px');
 
-  const Hs = Math.round(H * 0.17);
+  // the bottom strip is taller on the standard screen so the end number reads from the line
+  const Hs = Math.round(H * (mode === 'std' ? 0.24 : 0.17));
 
   if (mode === 'emerg') {
     setColors(root, 'red');
@@ -328,7 +323,7 @@ function render(s) {
   els.strip.style.bottom = ins + 'px';
   show(els.strip, true);
   renderStrip(W, H, Hs, {
-    lab: showEnd ? ep.lab : '', val: showEnd ? ep.val : '', mid, word, pill, ins, dark: color === 'idle',
+    lab: showEnd ? ep.lab : '', val: showEnd ? ep.val : '', valBig: true, itemSize: 0.66, mid, word, pill, ins, dark: color === 'idle',
   });
 
   // drain bar
