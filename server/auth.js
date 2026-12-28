@@ -21,12 +21,21 @@ function hash(password, salt = crypto.randomBytes(16).toString('hex')) {
 function load() {
   try {
     const a = JSON.parse(fs.readFileSync(AUTH_FILE, 'utf8'));
-    if (a && a.salt && a.hash) return { sessions: {}, required: true, ...a };
+    if (a && a.salt && a.hash) {
+      const out = { sessions: {}, required: true, ...a };
+      if (!validKeyFormat(out.streamKey)) { out.streamKey = newStreamKey(); save(out); }
+      return out;
+    }
   } catch { /* first run */ }
-  const a = { ...hash(DEFAULT_PASSWORD), isDefault: true, required: true, sessions: {} };
+  const a = { ...hash(DEFAULT_PASSWORD), isDefault: true, required: true, sessions: {}, streamKey: newStreamKey() };
   save(a);
   return a;
 }
+
+// Stream key: lets a streaming PC (OBS Browser Source) WATCH the clock without the password.
+// It opens only the live event stream (/events?key=...), never commands or settings changes.
+function newStreamKey() { return crypto.randomBytes(12).toString('base64url'); }
+function validKeyFormat(k) { return typeof k === 'string' && /^[A-Za-z0-9_-]{16,64}$/.test(k); }
 function save(a) {
   fs.mkdirSync(path.dirname(AUTH_FILE), { recursive: true });
   fs.writeFileSync(AUTH_FILE + '.tmp', JSON.stringify(a, null, 2));
@@ -105,8 +114,23 @@ function setPassword(password) {
   if (typeof password !== 'string' || password.length < 4 || password.length > 100) {
     throw new Error('The password must be 4 to 100 characters.');
   }
-  state = { ...hash(password), isDefault: password === DEFAULT_PASSWORD, required: state.required, sessions: {} };
+  state = { ...hash(password), isDefault: password === DEFAULT_PASSWORD, required: state.required, sessions: {}, streamKey: state.streamKey };
   save(state);
+}
+
+/** true when the request carries the current stream key (?key=...) */
+function hasStreamKey(url) {
+  const k = url.searchParams.get('key');
+  if (!validKeyFormat(k) || !validKeyFormat(state.streamKey)) return false;
+  const a = Buffer.from(k), b = Buffer.from(state.streamKey);
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+function streamKey() { return state.streamKey; }
+/** A new key: every overlay URL handed out before stops working. */
+function rotateStreamKey() {
+  state.streamKey = newStreamKey();
+  save(state);
+  return state.streamKey;
 }
 
 function setRequired(required) {
@@ -118,4 +142,4 @@ function info(req) {
   return { local: isLocal(req), authed: isAuthed(req), required: state.required, isDefault: !!state.isDefault };
 }
 
-module.exports = { isLocal, isAuthed, login, logout, setPassword, setRequired, info, DEFAULT_PASSWORD };
+module.exports = { isLocal, isAuthed, login, logout, setPassword, setRequired, info, hasStreamKey, streamKey, rotateStreamKey, DEFAULT_PASSWORD };

@@ -280,6 +280,8 @@ async function handleApi(req, res, url) {
     if (p === '/api/anthems' && req.method === 'GET') return sendJson(res, 200, listAnthems());
     if (p === '/api/sounds' && req.method === 'GET') return sendJson(res, 200, { custom: listCustomSounds() });
     if (p === '/api/info' && req.method === 'GET') return sendJson(res, 200, { version: VERSION, urls: lanUrls(), hostname: os.hostname(), update: updater.state() });
+    if (p === '/api/stream' && req.method === 'GET') return sendJson(res, 200, { key: auth.streamKey() });
+    if (p === '/api/stream/rotate' && req.method === 'POST') return sendJson(res, 200, { key: auth.rotateStreamKey() });
     if (p === '/api/update' && req.method === 'GET') return sendJson(res, 200, updater.state());
     if (p === '/api/update/check' && req.method === 'POST') return sendJson(res, 200, await updater.check());
     if (p === '/api/update/install' && req.method === 'POST') {
@@ -322,10 +324,18 @@ function serveStatic(req, res, url) {
 
 // Open without logging in: the login page itself and the session/login API.
 const PUBLIC_PATHS = /^\/(login(\/.*)?|api\/(session|login|logout)|favicon\.ico)$/;
+// Watch-only pages for streaming (OBS): just static files, no data. The live data they show comes from
+// /events, which needs a session or the stream key (?key=...). Commands and settings still need the password.
+const VIEW_PATHS = /^\/(overlay|display|themes|shared|sounds|anthem)(\/.*)?$/;
+function viewOnly(req, url) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return false;
+  if (url.pathname === '/events') return auth.hasStreamKey(url);
+  return VIEW_PATHS.test(url.pathname);
+}
 
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://localhost');
-  if (!PUBLIC_PATHS.test(url.pathname) && !auth.isAuthed(req)) {
+  if (!PUBLIC_PATHS.test(url.pathname) && !viewOnly(req, url) && !auth.isAuthed(req)) {
     if (url.pathname.startsWith('/api/') || url.pathname === '/events') return sendJson(res, 401, { ok: false, error: 'login required' });
     res.writeHead(302, { Location: '/login/?next=' + encodeURIComponent(url.pathname + url.search) });
     return res.end();
@@ -359,6 +369,7 @@ server.on('error', (e) => {
 server.on('listening', () => {
   console.log(`New ArcheryClock ${VERSION}`);
   console.log(`  Display:  http://localhost:${port}/display/`);
+  console.log(`  OBS:      http://localhost:${port}/overlay/   (other PCs: Start-up tab, Streaming card)`);
   for (const u of lanUrls()) console.log(`  Control:  ${u}`);
 });
 server.listen(port, '::');

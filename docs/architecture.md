@@ -11,7 +11,8 @@ server/                Node.js (no npm dependencies, Node 20+)
   engine.js            the clock state machine (pure: time is passed in)
   config.js            settings defaults, validation, presets, persistence (data/*.json)
 public/
-  display/             full-screen display host page (kiosk browser on the clock PC)
+  display/             full-screen display host page (kiosk browser on the clock PC; ?obs=1 for OBS)
+  overlay/             compact OBS Browser Source overlay (transparent; bar 4:1 or box 1:1; options in overlay.js)
   control/             web control + settings GUI (any device on the LAN)
   shared/              client helpers shared by display and control (api.js, sound.js)
   themes/<id>/         display themes (theme.json, theme.css, theme.js)
@@ -49,6 +50,8 @@ Control: `http://<pc>:8765/` (redirects to `/control/`).
 | POST | `/api/update/check` | check GitHub Releases now |
 | POST | `/api/update/install` | download, verify SHA-256, hand off to `windows/update.ps1` / `mac/update.command` / `linux/update.sh`; 409 while an end or the anthem runs |
 | GET | `/api/sounds` | `{ custom: ["file:club-horn.wav", …] }` from `public/sounds/custom/` |
+| GET | `/api/stream` | `{ key }` — the stream key for OBS overlays on other computers |
+| POST | `/api/stream/rotate` | new stream key → `{ key }` (old overlay URLs stop updating) |
 | GET | `/api/info` | `{ version, urls: ["http://192.168.1.50:8765/", …] }` |
 
 ## Access control
@@ -58,7 +61,9 @@ Requests from loopback (the clock computer) are always allowed. Anything else ne
 `/api/*` + `/events` answer 401. Open without a session: `/login/`, `/api/session`
 (`{local, authed, required, isDefault}`), `/api/login`, `/api/logout`. `PUT /api/password
 {password?, required?, current?}` changes the password (other devices must send `current`; only the
-clock computer can set `required: false`). The scrypt hash and sessions live in `data/auth.json`, never
+clock computer can set `required: false`). Watch-only for streaming: GET `/overlay/`, `/display/`, `/themes/`,
+`/shared/`, `/sounds/`, `/anthem/` are static files and open to anyone; `/events?key=<stream key>` opens the live
+stream without a session (the key lives in `data/auth.json`; commands and settings still need a session). The scrypt hash and sessions live in `data/auth.json`, never
 in settings. Default password: `archery`. 5 wrong tries from an address → one try per 5 s for 10 min.
 
 ## Commands (`POST /api/command`)

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.17
+
+- **Show the clock on a live stream (OBS).** New Start-up → *Streaming (OBS)* card gives an address to paste into
+  an OBS **Browser Source**:
+  - **Bar** (4:1) or **Box** (square): a compact overlay with a see-through background: traffic light, the time in
+    its colour, End number and who is shooting (or Next between ends), plus WALK UP / PAUSED / MATCH STARTS IN /
+    STOP / NATIONAL ANTHEM tags; finals show both timers. Options in the address: `sound=1`, `lamps=0`, `bg=0`,
+    `clock=0`, `title=…`, `mock=1` for setting up the scene.
+  - **Full clock**: the whole display in its theme (`/display/?obs=1`), silent and watch-only.
+  - OBS on another computer uses a **stream key** in the address instead of the password. It can only watch the
+    clock, never run it; *Make a new stream key* cuts off old addresses.
+
 ## 0.1.16
 
 - **Much bigger end number while shooting.** In every theme the End number on the running screen is now

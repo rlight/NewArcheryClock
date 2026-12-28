@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArcheryClock Overlay</title>
+<link rel="stylesheet" href="overlay.css">
+</head>
+<body>
+<div id="ov" class="ov" hidden>
+  <div class="ov-title" id="title" hidden></div>
+  <div class="ov-lamps" id="lamps">
+    <i class="ov-lamp red"></i><i class="ov-lamp orange"></i><i class="ov-lamp green"></i>
+  </div>
+  <div class="ov-main">
+    <div class="ov-tag" id="tag" hidden></div>
+    <div class="ov-digits" id="digits"></div>
+    <div class="ov-finals" id="finals" hidden>
+      <div class="ov-side" id="fl"><span class="ov-side-k">L</span><span class="ov-side-v"></span></div>
+      <div class="ov-side" id="fr"><span class="ov-side-k">R</span><span class="ov-side-v"></span></div>
+    </div>
+  </div>
+  <div class="ov-info">
+    <div class="ov-end" id="end"><span class="ov-end-k"></span><span class="ov-end-v"></span></div>
+    <div class="ov-detail" id="detail"></div>
+  </div>
+  <div class="ov-offline" id="offline" hidden>offline</div>
+</div>
+<script type="module" src="overlay.js"></script>
+</body>
+</html>

@@ -7,6 +7,8 @@
 //   ?mock=1             no server: cycle built-in sample snapshots every 2 s
 //   ?mock=1&sample=N    freeze on sample N
 //   ?theme=<id>         force a theme (ignores snapshot.display.theme)
+//   ?obs=1              streaming (OBS Browser Source): watch only, no keys, no hints, no wake lock;
+//                       silent unless &sound=1. &key=<stream key> when OBS is on another computer.
 
 import { createFlag } from './flag.js';
 import { createSoundPlayer } from '../shared/sound.js';
@@ -18,6 +20,9 @@ const MOCK = params.get('mock') === '1';
 // its own /events stream (browsers allow only 6 connections per server; six theme previews used them all).
 const FEED_PARENT = params.get('feed') === 'parent' && window.parent !== window;
 const FORCED_THEME = sanitizeId(params.get('theme'));
+const OBS = params.get('obs') === '1';
+const OBS_SOUND = OBS && params.get('sound') === '1';
+const KEY = params.get('key') || '';
 const DEFAULT_THEME = 'classic';
 
 const stage = document.getElementById('stage');
@@ -130,7 +135,7 @@ function onSnapshot(snap) {
   const wanted = FORCED_THEME || (snap.display && snap.display.theme) || DEFAULT_THEME;
   ensureTheme(wanted);
   const d = snap.display || {};
-  const showHint = d.showHints && !d.hideIcons && snap.hint;
+  const showHint = !OBS && d.showHints && !d.hideIcons && snap.hint;
   hintEl.hidden = !showHint || !!(snap.anthem && snap.anthem.playing);   // the anthem banner takes the hint's place
   if (showHint) hintEl.textContent = snap.hint;
   safeRender(snap);
@@ -154,7 +159,7 @@ function updateAnthem(a) {
   if (key === anthemKey) { if (anthemAudio && playing) anthemAudio.volume = clamp01(a.volume); return; }
   anthemKey = key;
   if (anthemAudio) { anthemAudio.pause(); anthemAudio.removeAttribute('src'); anthemAudio.load(); anthemAudio = null; }
-  if (!playing || PREVIEW || MOCK) return;
+  if (!playing || PREVIEW || MOCK || (OBS && !OBS_SOUND)) return;
   const audio = new Audio(`/anthem/${encodeURIComponent(a.file)}`);
   audio.volume = clamp01(a.volume);
   const elapsed = (Date.now() - a.startedAt) / 1000;
@@ -183,7 +188,7 @@ function startLoop() {
 
 // ---------------------------------------------------------------- sound
 
-const sound = PREVIEW ? null : createSoundPlayer();
+const sound = PREVIEW || (OBS && !OBS_SOUND) ? null : createSoundPlayer();
 let soundSettings = { enabled: true, sound: 'buzzer', volume: 0.8 };
 
 function applySettings(settings) {
@@ -215,7 +220,7 @@ function setBadge(show) {
 function connect() {
   clearTimeout(reconnectTimer);
   if (es) es.close();
-  es = new EventSource('/events');
+  es = new EventSource('/events' + (KEY ? '?key=' + encodeURIComponent(KEY) : ''));
   es.addEventListener('open', () => setBadge(false));
   es.addEventListener('state', (e) => { setBadge(false); try { onSnapshot(JSON.parse(e.data)); } catch (err) { console.error(err); } });
   es.addEventListener('signal', (e) => { try { onSignal(JSON.parse(e.data)); } catch (err) { console.error(err); } });
@@ -288,7 +293,7 @@ function keyToCommand(e) {
 
 const PREVENT = /^(F([1-9]|1[0-2])|PageUp|PageDown|Arrow(Up|Down|Left|Right)|Escape| |Spacebar)$/;
 
-if (!PREVIEW) {
+if (!PREVIEW && !OBS) {
   window.addEventListener('keydown', (e) => {
     if (PREVENT.test(e.key)) e.preventDefault();
     if (e.repeat) return;
@@ -303,7 +308,7 @@ if (!PREVIEW) {
 
 let wakeLock = null;
 async function keepAwake() {
-  if (PREVIEW || !('wakeLock' in navigator) || document.visibilityState !== 'visible') return;
+  if (PREVIEW || OBS || !('wakeLock' in navigator) || document.visibilityState !== 'visible') return;
   try {
     wakeLock = await navigator.wakeLock.request('screen');
     wakeLock.addEventListener('release', () => { wakeLock = null; });
@@ -429,6 +434,6 @@ else if (FEED_PARENT) {
 } else {
   // Render something before the first event arrives (and if the server is down at start).
   ensureTheme(FORCED_THEME || DEFAULT_THEME);
-  fetch('/api/settings').then((r) => r.json()).then(applySettings).catch(() => {});
+  if (!KEY) fetch('/api/settings').then((r) => r.json()).then(applySettings).catch(() => {});
   connect();
 }

@@ -705,6 +705,66 @@ function editKeyRound(sc) {
 
 /* ---- password for other devices (Start-up tab) ---- */
 
+/* ---- streaming / OBS (Start-up tab) ---- */
+
+function streamCard() {
+  const opts = { where: 'other', layout: 'bar', sound: false };
+  let key = '';
+  const seg = (name, choices) => {
+    const g = h('div', { class: 'segmented', role: 'group', 'aria-label': name });
+    for (const [v, label] of choices) {
+      const b = h('button', { type: 'button', dataset: { v } }, label);
+      b.addEventListener('click', () => { opts[name] = v; render(); });
+      g.append(b);
+    }
+    return g;
+  };
+  const whereSeg = seg('where', [['other', 'Another computer'], ['here', 'This clock computer']]);
+  const layoutSeg = seg('layout', [['bar', 'Bar (4:1)'], ['box', 'Box (square)'], ['full', 'Full clock (16:9)']]);
+  const soundBox = h('input', { type: 'checkbox' });
+  soundBox.addEventListener('change', () => { opts.sound = soundBox.checked; render(); });
+  const soundRow = h('label', { class: 'check-row' }, soundBox, h('span', {}, 'Send the horn (and anthem) into the stream'));
+  const urlCode = h('code', {});
+  const copyBtn = h('button', { class: 'btn btn-sm', type: 'button' }, 'Copy');
+  const openBtn = h('a', { class: 'btn btn-sm', target: '_blank', rel: 'noopener', style: 'text-decoration:none' }, 'Open');
+  const size = h('p', { class: 'field-help' });
+  const rotate = h('button', { class: 'btn', type: 'button' }, 'Make a new stream key');
+  const url = () => {
+    const port = location.port || (S.settings && S.settings.server.port) || 80;
+    const lan = (S.info && S.info.urls && S.info.urls[0]) || location.origin + '/';
+    const base = opts.where === 'here' ? `http://localhost:${port}/` : lan;
+    const q = new URLSearchParams();
+    if (opts.layout === 'full') q.set('obs', '1');
+    if (opts.layout === 'box') q.set('layout', 'box');
+    if (opts.sound) q.set('sound', '1');
+    if (opts.where === 'other' && key) q.set('key', key);
+    return `${base}${opts.layout === 'full' ? 'display/' : 'overlay/'}${q.toString() ? '?' + q : ''}`;
+  };
+  const render = () => {
+    for (const [g, v] of [[whereSeg, opts.where], [layoutSeg, opts.layout]]) for (const b of g.children) b.setAttribute('aria-pressed', String(b.dataset.v === v));
+    urlCode.textContent = url();
+    openBtn.href = url();
+    size.textContent = { bar: 'Browser Source size 800 × 200 (any 4:1 size works; the background around it is see-through).',
+      box: 'Browser Source size 400 × 400 (square; see-through around it).',
+      full: 'Browser Source size 1920 × 1080: the whole display with its theme, as on the range screen.' }[opts.layout];
+    rotate.hidden = opts.where !== 'other';
+  };
+  copyBtn.addEventListener('click', () => copyText(url()));
+  rotate.addEventListener('click', async () => {
+    const ok = await ask({ title: 'Make a new stream key?', text: 'Overlays already set up in OBS on other computers stop updating until you paste the new address.', ok: 'New key', danger: true });
+    if (!ok) return;
+    try { key = (await api.post('/api/stream/rotate', {})).key; render(); toast('New stream key'); } catch (e) { toast(e.message, 'err'); }
+  });
+  api.get('/api/stream').then((r) => { key = r.key; render(); }).catch(() => {});
+  onSync(render);
+  render();
+  return card('Streaming (OBS)', 'Show the clock on a live stream: in OBS add a Browser Source and paste this address. It only watches the clock; it can’t run it.',
+    field('OBS runs on', whereSeg), field('Look', layoutSeg), soundRow,
+    h('div', { class: 'url-item' }, urlCode, copyBtn, openBtn), size,
+    h('p', { class: 'field-help' }, 'The address from another computer has a stream key in it instead of the password. Anyone with it can watch the clock, nothing more. To set up the scene before anyone shoots, add &mock=1 (or ?mock=1 if there is no ?) to the end of a Bar or Box address: it cycles through sample states.'),
+    rotate);
+}
+
 /* ---- updates (Start-up tab) ---- */
 
 function updatesCard() {
@@ -1032,6 +1092,7 @@ function buildStartup() {
   onSync(renderInfo);
   root.append(card('Connect another device', 'Open one of these on a phone or tablet on the same network to control the clock.', urls, kv));
   root.append(passwordCard());
+  root.append(streamCard());
   root.append(updatesCard());
   root.append(card('Location', 'Where the clock is used.',
     field('This clock is at', segmented({ path: 'venue', label: 'Location', options: [
