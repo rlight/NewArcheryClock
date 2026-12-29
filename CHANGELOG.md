@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.18
+
+- **Easier-to-read labels on the OBS overlay.** End, Next and the other small labels are now yellow, and AM/PM is
+  white; they were a dim grey that was hard to see on a stream.
+
 ## 0.1.17
 
 - **Show the clock on a live stream (OBS).** New Start-up → *Streaming (OBS)* card gives an address to paste into

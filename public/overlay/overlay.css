@@ -10,7 +10,7 @@ body.va-bottom { align-items: flex-end; }
 
 .ov {
   --u: min(calc(100vw / 400), calc(100vh / 100));
-  --red: #ff2a1a; --orange: #ffc400; --green: #29ff3a; --blue: #3aa8ff; --idle: #c8c8c8; --dim: #6e6e6e;
+  --red: #ff2a1a; --orange: #ffc400; --green: #29ff3a; --blue: #3aa8ff; --idle: #c8c8c8; --label: #ffd800;
   position: relative; box-sizing: border-box;
   width: calc(var(--u) * 400); height: calc(var(--u) * 100);
   display: grid; grid-template-columns: calc(var(--u) * 30) 1fr calc(var(--u) * 132);
@@ -38,7 +38,7 @@ body.nobg .ov-digits, body.nobg .ov-info, body.nobg .ov-side { text-shadow: 0 0 
 .ov-main { position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; height: 100%; }
 .ov-digits { font-size: calc(var(--u) * 76); line-height: 1; letter-spacing: calc(var(--u) * 1); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ov-digits.small { font-size: calc(var(--u) * 54); }
-.ov-digits .ampm { font-size: .32em; margin-left: .15em; color: var(--dim); letter-spacing: 0; }
+.ov-digits .ampm { font-size: .32em; margin-left: .15em; color: #fff; letter-spacing: 0; }
 .c-idle { color: var(--idle); } .c-red { color: var(--red); } .c-green { color: var(--green); }
 .c-orange { color: var(--orange); } .c-blue { color: var(--blue); }
 .ov-digits.stop { font-size: calc(var(--u) * 62); color: var(--red); animation: ov-blink .6s steps(2, start) infinite; }
@@ -62,13 +62,13 @@ body.nobg .ov-digits, body.nobg .ov-info, body.nobg .ov-side { text-shadow: 0 0 
 /* end + detail */
 .ov-info { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: calc(var(--u) * 4); min-width: 0; }
 .ov-end { display: flex; align-items: baseline; gap: calc(var(--u) * 4); line-height: 1; white-space: nowrap; }
-.ov-end-k { font-size: calc(var(--u) * 15); color: var(--dim); text-transform: uppercase; letter-spacing: calc(var(--u) * .5); }
+.ov-end-k { font-size: calc(var(--u) * 15); color: var(--label); text-transform: uppercase; letter-spacing: calc(var(--u) * .5); }
 .ov-end-v { font-size: calc(var(--u) * 40); color: #fff; }
 .ov-detail { display: flex; align-items: baseline; gap: calc(var(--u) * 5); line-height: 1; white-space: nowrap; font-size: calc(var(--u) * 30); }
 .ov-detail .grp { display: inline-flex; gap: calc(var(--u) * 2.5); }
 .ov-detail .l { color: #4a4a4a; }
 .ov-detail .l.on { color: var(--green); }
-.ov-detail .k { font-size: calc(var(--u) * 14); color: var(--dim); text-transform: uppercase; }
+.ov-detail .k { font-size: calc(var(--u) * 14); color: var(--label); text-transform: uppercase; }
 .ov-detail .v { color: var(--green); }
 
 .ov-title {
